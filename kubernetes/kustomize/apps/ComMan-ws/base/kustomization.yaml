@@ -1,0 +1,48 @@
+kind: Kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+
+resources:
+  - ../../../resources/base
+  - ../../../resources/service
+  - ../../../resources/ingress
+
+commonLabels:
+  app: comman-api
+
+namePrefix: comman-
+
+patches:
+- target:
+    kind: Deployment  
+    name: deploy 
+  patch: |-
+    - op: replace
+      path: /metadata/name
+      value: api
+
+- target:
+    kind: Deployment
+    name: deploy
+  path: deployment.yaml
+
+- target:
+    kind: Service 
+    name: service 
+  patch: |-
+    - op: replace
+      path: /metadata/name
+      value: api-service
+    - op: replace
+      path: /spec/ports/0/port
+      value: 8000
+    - op: replace
+      path: /spec/ports/0/targetPort
+      value: 3000
+
+- target:
+    kind: Ingress 
+    name: ingress 
+  patch: |-
+    - op: replace
+      path: /metadata/name
+      value: api-ingress

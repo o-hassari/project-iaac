@@ -1,0 +1,35 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: comman-worker
+spec:
+  selector:
+    matchLabels:
+      app: comman-worker
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: comman-worker
+    spec:
+      containers:
+        - name: comman-worker
+          image: rg.fr-par.scw.cloud/ns-prj-sw/comman-image-python:latest
+          imagePullPolicy: Always
+          envFrom:
+          - configMapRef:
+              name: comman-ws-cm-env
+          command:
+            - /bin/sh
+            - -c
+            - "cd src && celery -A comman worker --loglevel info"
+          resources:
+            limits:
+              cpu: 500m
+              memory: 1Gi
+            requests:
+              cpu: 500m
+              memory: 1Gi
+      imagePullSecrets:
+        - name: sw-pull-secret
