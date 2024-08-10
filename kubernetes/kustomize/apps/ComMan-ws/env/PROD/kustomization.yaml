@@ -1,0 +1,82 @@
+kind: Kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+
+resources:
+  - ../../base
+  - postgres.yaml
+  - redis.yaml
+  - worker.yaml
+
+namespace: prod-comman
+
+images:
+  - name: main 
+    newName: rg.fr-par.scw.cloud/ns-prj-sw/comman-image-python
+    newTag: latest
+
+
+patches:
+- target:
+    version: v1 
+    group: networking.k8s.io 
+    kind: Ingress 
+    name: ingress 
+  patch: |-
+    - op: replace 
+      path: /spec/rules/0/host
+      value: comman-ws.51-159-9-20.lb.fr-par.scw.cloud
+    - op: replace 
+      path: /spec/rules/0/http/paths/0/backend/service/port/number
+      value: 8000
+
+- target:
+    kind: Deployment 
+    name: deploy 
+  patch: |-
+    - op: replace 
+      path: /spec/replicas
+      value: 1
+
+    - op: replace 
+      path: /spec/template/spec/containers/0/ports/0/containerPort
+      value: 3000
+
+    - op: add 
+      path: /spec/template/spec/containers/0/envFrom
+      value:
+        - configMapRef:
+            name: comman-ws-cm-env
+
+    - op: add 
+      path: /spec/template/spec/containers/0/command
+      value:
+        - /bin/sh
+        - -c
+        - "python src/manage.py migrate && python src/manage.py createsuperuser --noinput && python src/manage.py runserver 0.0.0.0:3000"
+
+    - op: replace 
+      path: /spec/template/spec/containers/0/resources
+      value: 
+        requests:
+          memory: "1Gi"
+          cpu: "500m"
+        limits:
+          memory: "1Gi"
+          cpu: "500m"
+
+configMapGenerator:
+- name: comman-ws-cm-env
+  envs:
+    # configfile is used as key
+    - configs/.env
+
+# secretGenerator:
+# - name: mysecret
+#   literals:
+#   - username=admin
+#   - password=1f2d1e2e67df
+#   files:
+#   - longsecret.txt
+
+generatorOptions:
+  disableNameSuffixHash: true
