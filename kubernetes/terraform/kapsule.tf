@@ -1,0 +1,74 @@
+resource "scaleway_instance_security_group" "kapsule" {
+  name                    = "kubernetes ${split("/", scaleway_k8s_cluster.kapsule.id)[1]}"
+  inbound_default_policy  = "drop"
+  outbound_default_policy = "accept"
+  stateful                = true
+  inbound_rule {
+    action   = "accept"
+    protocol = "UDP"
+    port     = "500"
+  }
+
+
+  # SMTP rule on port 25
+  inbound_rule {
+    action   = "accept"
+    protocol = "TCP"
+    port     = "25"
+  }
+
+  # Submission rule on port 587
+  inbound_rule {
+    action   = "accept"
+    protocol = "TCP"
+    port     = "587"
+  }
+
+  depends_on              = [scaleway_k8s_cluster.kapsule_multi_az]
+}
+
+resource "scaleway_k8s_cluster" "kapsule_multi_az" {
+  name = "kapsule-multi-az"
+  tags = ["prod","k8s","tf","multi-az"]
+
+  type    = "kapsule"
+  version = "1.30"
+  cni     = "cilium"
+
+  delete_additional_resources = true
+
+  autoscaler_config {
+    ignore_daemonsets_utilization = true
+    balance_similar_node_groups   = true
+  }
+
+  auto_upgrade {
+    enable                        = true
+    maintenance_window_day        = "sunday"
+    maintenance_window_start_hour = 2
+  }
+
+  private_network_id = scaleway_vpc_private_network.pn_a.id
+}
+
+resource "scaleway_k8s_pool" "pool-multi-az" {
+  for_each = {
+    "fr-par-1" = 1,
+    "fr-par-2" = 2
+    # "fr-par-3" = 3
+  }
+
+  name                   = "pool-${each.key}"
+  zone                   = each.key
+  tags                   = ["prod","k8s","multi-az"]
+  cluster_id             = scaleway_k8s_cluster.kapsule_multi_az.id
+  node_type              = "DEV1-M"
+  size                   = 1
+  min_size               = 1
+  max_size               = 3
+  autoscaling            = true
+  autohealing            = true
+  container_runtime      = "containerd"
+  root_volume_size_in_gb = 20
+  public_ip_disabled = true
+}

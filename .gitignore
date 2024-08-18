@@ -1,2 +1,7 @@
 kubernetes/kustomize/app.yaml
 kubernetes/kustomize/prod.yaml
+
+#terraform
+.terraform*
+terraform.tfstate
+terraform.tfstate.*
