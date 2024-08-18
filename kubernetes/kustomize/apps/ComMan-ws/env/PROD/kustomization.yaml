@@ -11,7 +11,7 @@ namespace: prod-comman
 
 images:
   - name: main 
-    newName: rg.fr-par.scw.cloud/ns-prj-sw/comman-image-python
+    newName: rg.nl-ams.scw.cloud/ns-prj-sw/comman-image-python
     newTag: latest
 
 
@@ -24,7 +24,7 @@ patches:
   patch: |-
     - op: replace 
       path: /spec/rules/0/host
-      value: comman-ws.51-159-9-20.lb.fr-par.scw.cloud
+      value: comman-ws.51-159-9-20.lb.nl-ams.scw.cloud
     - op: replace 
       path: /spec/rules/0/http/paths/0/backend/service/port/number
       value: 8000

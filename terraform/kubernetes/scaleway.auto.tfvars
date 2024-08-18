@@ -1,0 +1,7 @@
+access_key = "SCW8EQ74T82ARDT5T3XF"
+secret_key = "2dde70c5-4721-4275-815d-7df11eeb7c86"
+organization_id = "97f5af02-8c62-498f-b0a2-af4eb70d073d"
+project_id = "b326aaeb-64b2-4a61-b107-699804a80923"
+region = "nl-ams" #"fr-par"
+region-az-1 = "nl-ams-1" #"fr-par-1"
+region-az-2 = "nl-ams-2" #"fr-par-2"

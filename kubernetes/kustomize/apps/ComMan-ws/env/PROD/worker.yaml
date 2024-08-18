@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: comman-worker
-          image: rg.fr-par.scw.cloud/ns-prj-sw/comman-image-python:latest
+          image: rg.nl-ams.scw.cloud/ns-prj-sw/comman-image-python:latest
           imagePullPolicy: Always
           envFrom:
           - configMapRef:

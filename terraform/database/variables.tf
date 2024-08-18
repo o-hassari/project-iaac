@@ -28,14 +28,7 @@ variable "region-az-2" {
   type = string
 }
 
-# variable "region-az-3" {
-#   type = string
-# }
-
-variable "vpc-k8s-cluster-name" {
+variable "comman_db_name" {
   type = string
-}
-
-variable "vpc-k8s-cluster-id" {
-  type = string
+  default = "comman"  
 }

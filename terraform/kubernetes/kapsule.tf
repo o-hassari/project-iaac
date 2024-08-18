@@ -1,8 +1,12 @@
 resource "scaleway_instance_security_group" "kapsule" {
-  name                    = "kubernetes ${split("/", scaleway_k8s_cluster.kapsule.id)[1]}"
+  name                    = "kubernetes ${split("/", scaleway_k8s_cluster.kapsule_multi_az.id)[1]}"
   inbound_default_policy  = "drop"
   outbound_default_policy = "accept"
   stateful                = true
+
+
+  zone = var.region-az-1
+  
   inbound_rule {
     action   = "accept"
     protocol = "UDP"
@@ -37,10 +41,17 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
 
   delete_additional_resources = true
 
-  autoscaler_config {
-    ignore_daemonsets_utilization = true
-    balance_similar_node_groups   = true
+
+
+  timeouts {
+    create = "30m"
+    update = "30m"
   }
+
+  # autoscaler_config {
+  #   ignore_daemonsets_utilization = true
+  #   balance_similar_node_groups   = true
+  # }
 
   auto_upgrade {
     enable                        = true
@@ -49,13 +60,14 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
   }
 
   private_network_id = scaleway_vpc_private_network.pn_a.id
+
+  depends_on = [ scaleway_vpc_private_network.pn_a ]
 }
 
 resource "scaleway_k8s_pool" "pool-multi-az" {
   for_each = {
-    "fr-par-1" = 1,
-    "fr-par-2" = 2
-    # "fr-par-3" = 3
+    "${var.region-az-1}" = 1,
+    "${var.region-az-2}" = 2
   }
 
   name                   = "pool-${each.key}"
@@ -71,4 +83,7 @@ resource "scaleway_k8s_pool" "pool-multi-az" {
   container_runtime      = "containerd"
   root_volume_size_in_gb = 20
   public_ip_disabled = true
+  
+  depends_on = [ scaleway_k8s_cluster.kapsule_multi_az, scaleway_vpc_gateway_network.main ]
+
 }
