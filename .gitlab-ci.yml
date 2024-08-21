@@ -32,14 +32,14 @@ terraform_registry:
   
   script:
     - cd terraform/container_registry
-    - terraform init -input=false \
-      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME" \
-      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock" \
-      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock" \
-      -backend-config="username=ossamahassari98" \
-      -backend-config="password=$GITLAB_ACCESS_TOKEN" \
-      -backend-config="lock_method=POST" \
-      -backend-config="unlock_method=DELETE" \
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
       -backend-config="retry_wait_min=5"
     - terraform plan -input=false -out=plan1.tfplan
     - terraform apply -input=false -auto-approve plan1.tfplan
@@ -71,14 +71,14 @@ terraform_vpc:
     TF_STATE_NAME: "vpc"
   script:
     - cd terraform/vpc
-    - terraform init -input=false \
-      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME" \
-      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock" \
-      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock" \
-      -backend-config="username=ossamahassari98" \
-      -backend-config="password=$GITLAB_ACCESS_TOKEN" \
-      -backend-config="lock_method=POST" \
-      -backend-config="unlock_method=DELETE" \
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
       -backend-config="retry_wait_min=5"
     - terraform plan -input=false -out=plan2.tfplan
     - terraform apply -input=false -auto-approve plan2.tfplan
@@ -111,14 +111,14 @@ terraform_k8s:
     TF_STATE_NAME: "kubernetes"
   script:
     - cd terraform/kubernetes
-    - terraform init -input=false \
-      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME" \
-      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock" \
-      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock" \
-      -backend-config="username=ossamahassari98" \
-      -backend-config="password=$GITLAB_ACCESS_TOKEN" \
-      -backend-config="lock_method=POST" \
-      -backend-config="unlock_method=DELETE" \
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
       -backend-config="retry_wait_min=5"
     - terraform plan -input=false -out=plan3.tfplan
     - terraform apply -input=false -auto-approve plan3.tfplan
