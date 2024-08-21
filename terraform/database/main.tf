@@ -35,7 +35,7 @@ resource "scaleway_rdb_instance" "main" {
   backup_schedule_frequency = 24 # every day
   backup_schedule_retention = 7  # keep it one week
 
-  depends_on = [ scaleway_vpc_private_network.pn_db ]
+  depends_on = [ scaleway_vpc_private_network.pn_db , random_password.admin_db_password]
 }
 
 resource "scaleway_rdb_database" "main" {
@@ -48,6 +48,7 @@ resource "scaleway_rdb_user" "main" {
   name        = "comman-db-user"
   password    = random_password.comman_db_password.result
   is_admin    = false
+  depends_on = [ random_password.comman_db_password ]
 }
 
 resource "scaleway_rdb_privilege" "main" {
