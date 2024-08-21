@@ -1,5 +1,5 @@
 resource "random_password" "admin_db_password" {
-  length  = 15
+  length  = 10
   special = true
   min_lower = 5
   min_numeric = 4
@@ -8,7 +8,7 @@ resource "random_password" "admin_db_password" {
 }
 
 resource "random_password" "comman_db_password" {
-  length  = 15
+  length  = 10
   special = true
   min_lower = 5
   min_numeric = 4
