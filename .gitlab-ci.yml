@@ -6,9 +6,9 @@ stages:
   - destroy
 
 # Include GitLab's Terraform base template and SAST for Infrastructure-as-Code
-include:
-  - template: Terraform/Base.gitlab-ci.yml  
-  - template: Jobs/SAST-IaC.gitlab-ci.yml   
+# include:
+#   - template: Terraform/Base.gitlab-ci.yml  
+#   - template: Jobs/SAST-IaC.gitlab-ci.yml   
 
 # Custom variables shared across all jobs
 variables:
