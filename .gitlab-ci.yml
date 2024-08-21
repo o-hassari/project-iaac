@@ -3,6 +3,7 @@ stages:
   - init
   - plan
   - apply
+  - destroy
 
 # Variables to be shared across all jobs
 variables:
@@ -34,6 +35,7 @@ terraform_registry_init:
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
+    - cd terraform/container_registry
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
 
 
@@ -42,6 +44,7 @@ terraform_registry_plan:
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
+    - cd terraform/container_registry
     - terraform plan -input=false -out=plan1.tfplan
 
 
@@ -50,15 +53,25 @@ terraform_registry_apply:
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
+    - cd terraform/container_registry
     - terraform apply -input=false -auto-approve plan1.tfplan
 
-
+terraform_registry_destroy:
+  stage: destroy
+  variables:
+    TF_BACKEND_CONFIG: "cregistry-config.hcl"
+  script:
+    - cd terraform/container_registry
+    - terraform destroy -input=false -auto-approve
+  when: manual
+  
 # Job for Backend VPC
 terraform_vpc_init:
   stage: init
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
+    - cd terraform/vpc
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
 
 
@@ -67,6 +80,7 @@ terraform_vpc_plan:
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
+    - cd terraform/vpc
     - terraform plan -input=false -out=plan2.tfplan
 
 
@@ -75,8 +89,17 @@ terraform_vpc_apply:
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
+    - cd terraform/vpc
     - terraform apply -input=false -auto-approve plan2.tfplan
 
+terraform_vpc_destroy:
+  stage: destroy
+  variables:
+    TF_BACKEND_CONFIG: "vpc-config.hcl"
+  script:
+    - cd terraform/vpc
+    - terraform destroy -input=false -auto-approve
+  when: manual
 
 # Job for Backend k8s
 terraform_k8s_init:
@@ -84,6 +107,7 @@ terraform_k8s_init:
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
+    - cd terraform/kuberetes
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
 
 
@@ -92,6 +116,7 @@ terraform_k8s_plan:
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
+    - cd terraform/kuberetes
     - terraform plan -input=false -out=plan3.tfplan
 
 
@@ -100,5 +125,14 @@ terraform_k8s_apply:
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
+    - cd terraform/kuberetes
     - terraform apply -input=false -auto-approve plan3.tfplan
 
+terraform_k8s_destroy:
+  stage: destroy
+  variables:
+    TF_BACKEND_CONFIG: "k8s-config.hcl"
+  script:
+    - cd terraform/kuberetes
+    - terraform destroy -input=false -auto-approve
+  when: manual
