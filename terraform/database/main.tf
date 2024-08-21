@@ -12,7 +12,7 @@ resource "random_password" "comman_db_password" {
   special = true
   min_lower = 5
   min_numeric = 4
-  min_special = 2
+  min_special = 3
   min_upper = 5
 }
 
