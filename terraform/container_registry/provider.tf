@@ -10,7 +10,6 @@ terraform {
 provider "scaleway" {
   access_key = var.access_key
   secret_key = var.secret_key
-#   zone   = var.zone
   region = var.region
   organization_id = var.organization_id
   
