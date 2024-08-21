@@ -18,10 +18,16 @@ variables:
 
 # Custom job for Backend Container Registry
 terraform_registry:
-  image: hashicorp/terraform:${TF_VERSION}
   stage: plan  # Use the plan stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
+  
   script:
     - cd terraform/container_registry
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
@@ -29,8 +35,12 @@ terraform_registry:
     - terraform apply -input=false -auto-approve plan1.tfplan
 
 terraform_registry_destroy:
-  image: hashicorp/terraform:${TF_VERSION}
   stage: destroy  # Use the destroy stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
@@ -40,8 +50,12 @@ terraform_registry_destroy:
   
 # Custom job for Backend VPC
 terraform_vpc:
-  image: hashicorp/terraform:${TF_VERSION}
   stage: plan  # Use the plan stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
@@ -51,8 +65,12 @@ terraform_vpc:
     - terraform apply -input=false -auto-approve plan2.tfplan
 
 terraform_vpc_destroy:
-  image: hashicorp/terraform:${TF_VERSION}
   stage: destroy  # Use the destroy stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
@@ -62,8 +80,12 @@ terraform_vpc_destroy:
 
 # Custom job for Backend Kubernetes
 terraform_k8s:
-  image: hashicorp/terraform:${TF_VERSION}
   stage: plan  # Use the plan stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
@@ -76,8 +98,12 @@ terraform_k8s:
     - terraform_vpc
 
 terraform_k8s_destroy:
-  image: hashicorp/terraform:${TF_VERSION}
   stage: destroy  # Use the destroy stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
