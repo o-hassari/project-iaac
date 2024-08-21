@@ -38,7 +38,7 @@ terraform_registry_init:
   script:
     - cd terraform/container_registry
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-
+  when: manual
 
 terraform_registry_plan:
   image: hashicorp/terraform:${TF_VERSION}
@@ -48,7 +48,7 @@ terraform_registry_plan:
   script:
     - cd terraform/container_registry
     - terraform plan -input=false -out=plan1.tfplan
-
+  when: manual
 
 terraform_registry_apply:
   image: hashicorp/terraform:${TF_VERSION}
@@ -58,7 +58,7 @@ terraform_registry_apply:
   script:
     - cd terraform/container_registry
     - terraform apply -input=false -auto-approve plan1.tfplan
-
+  when: manual
 terraform_registry_destroy:
   image: hashicorp/terraform:${TF_VERSION}
   stage: destroy
@@ -78,7 +78,7 @@ terraform_vpc_init:
   script:
     - cd terraform/vpc
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-
+  when: manual
 
 terraform_vpc_plan:
   image: hashicorp/terraform:${TF_VERSION}
@@ -88,7 +88,7 @@ terraform_vpc_plan:
   script:
     - cd terraform/vpc
     - terraform plan -input=false -out=plan2.tfplan
-
+  when: manual
 
 terraform_vpc_apply:
   image: hashicorp/terraform:${TF_VERSION}
@@ -98,7 +98,7 @@ terraform_vpc_apply:
   script:
     - cd terraform/vpc
     - terraform apply -input=false -auto-approve plan2.tfplan
-
+  when: manual
 terraform_vpc_destroy:
   image: hashicorp/terraform:${TF_VERSION}
   stage: destroy
@@ -121,9 +121,10 @@ terraform_k8s_init:
   script:
     - cd terraform/kuberetes
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  needs: 
-    - terraform_registry_apply
-    - terraform_vpc_apply
+  # needs: 
+  #   - terraform_registry_apply
+  #   - terraform_vpc_apply
+  when: manual
 
 terraform_k8s_plan:
   image: hashicorp/terraform:${TF_VERSION}
@@ -133,10 +134,10 @@ terraform_k8s_plan:
   script:
     - cd terraform/kuberetes
     - terraform plan -input=false -out=plan3.tfplan
-  needs: 
-    - terraform_registry_apply
-    - terraform_vpc_apply
-
+  # needs: 
+  #   - terraform_registry_apply
+  #   - terraform_vpc_apply
+  when: manual
 terraform_k8s_apply:
   image: hashicorp/terraform:${TF_VERSION}
   stage: apply
@@ -145,10 +146,10 @@ terraform_k8s_apply:
   script:
     - cd terraform/kuberetes
     - terraform apply -input=false -auto-approve plan3.tfplan
-  needs: 
-    - terraform_registry_apply
-    - terraform_vpc_apply
-
+  # needs: 
+  #   - terraform_registry_apply
+  #   - terraform_vpc_apply
+  when: manual
 terraform_k8s_destroy:
   image: hashicorp/terraform:${TF_VERSION}
   stage: destroy
