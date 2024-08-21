@@ -148,14 +148,14 @@ terraform_db_postres:
       DB_POSTGRES_COMMAN_PORT=$(terraform output -raw rdb_port)
       DB_POSTGRES_COMMAN_IP=$(terraform output -raw rdb_private_ip)
     - |
-      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_ADMIN_PWD \
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_ADMIN_PWD \
       --form "value=$DB_POSTGRES_ADMIN_PWD" \
       --form "variable_type=env_var" \
       --form "protected=false" \
       --form "masked=true" \
       --form "environment_scope=*"
     - |
-      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PWD \
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PWD \
       --form "value=$DB_POSTGRES_COMMAN_PWD" \
       --form "variable_type=env_var" \
       --form "protected=false" \
@@ -163,7 +163,7 @@ terraform_db_postres:
       --form "environment_scope=*"
 
     - |
-      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PORT \
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PORT \
       --form "value=$DB_POSTGRES_COMMAN_PORT" \
       --form "variable_type=env_var" \
       --form "protected=false" \
@@ -171,7 +171,7 @@ terraform_db_postres:
       --form "environment_scope=*"
 
     - |
-      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_IP \
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_IP \
       --form "value=$DB_POSTGRES_COMMAN_IP" \
       --form "variable_type=env_var" \
       --form "protected=false" \
