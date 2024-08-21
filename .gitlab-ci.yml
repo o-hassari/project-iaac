@@ -11,7 +11,7 @@ variables:
 
 # Custom job for Backend Container Registry
 terraform_registry:
-  extends: .terraform:base
+  image: hashicorp/terraform:${TF_VERSION}
   stage: plan  # You can choose init, plan, or apply depending on what you need
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
@@ -22,7 +22,7 @@ terraform_registry:
     - terraform apply -input=false -auto-approve plan1.tfplan
 
 terraform_registry_destroy:
-  extends: .terraform:base
+  image: hashicorp/terraform:${TF_VERSION}
   stage: destroy
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
@@ -33,7 +33,7 @@ terraform_registry_destroy:
   
 # Custom job for Backend VPC
 terraform_vpc:
-  extends: .terraform:base
+  image: hashicorp/terraform:${TF_VERSION}
   stage: plan  # You can choose init, plan, or apply depending on what you need
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
@@ -44,7 +44,7 @@ terraform_vpc:
     - terraform apply -input=false -auto-approve plan2.tfplan
 
 terraform_vpc_destroy:
-  extends: .terraform:base
+  image: hashicorp/terraform:${TF_VERSION}
   stage: destroy
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
@@ -55,7 +55,7 @@ terraform_vpc_destroy:
 
 # Custom job for Backend Kubernetes
 terraform_k8s:
-  extends: .terraform:base
+  image: hashicorp/terraform:${TF_VERSION}
   stage: plan  # You can choose init, plan, or apply depending on what you need
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
@@ -69,7 +69,7 @@ terraform_k8s:
     - terraform_vpc
 
 terraform_k8s_destroy:
-  extends: .terraform:base
+  image: hashicorp/terraform:${TF_VERSION}
   stage: destroy
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
