@@ -1,3 +1,10 @@
+# Define custom stages for your CI/CD pipeline
+stages:
+  - init
+  - plan
+  - apply
+  - destroy
+
 # Include GitLab's Terraform base template and SAST for Infrastructure-as-Code
 include:
   - template: Terraform/Base.gitlab-ci.yml  
@@ -12,7 +19,7 @@ variables:
 # Custom job for Backend Container Registry
 terraform_registry:
   image: hashicorp/terraform:${TF_VERSION}
-  stage: plan  # You can choose init, plan, or apply depending on what you need
+  stage: plan  # Use the plan stage defined above
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
@@ -23,7 +30,7 @@ terraform_registry:
 
 terraform_registry_destroy:
   image: hashicorp/terraform:${TF_VERSION}
-  stage: destroy
+  stage: destroy  # Use the destroy stage defined above
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
@@ -34,7 +41,7 @@ terraform_registry_destroy:
 # Custom job for Backend VPC
 terraform_vpc:
   image: hashicorp/terraform:${TF_VERSION}
-  stage: plan  # You can choose init, plan, or apply depending on what you need
+  stage: plan  # Use the plan stage defined above
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
@@ -45,7 +52,7 @@ terraform_vpc:
 
 terraform_vpc_destroy:
   image: hashicorp/terraform:${TF_VERSION}
-  stage: destroy
+  stage: destroy  # Use the destroy stage defined above
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
@@ -56,7 +63,7 @@ terraform_vpc_destroy:
 # Custom job for Backend Kubernetes
 terraform_k8s:
   image: hashicorp/terraform:${TF_VERSION}
-  stage: plan  # You can choose init, plan, or apply depending on what you need
+  stage: plan  # Use the plan stage defined above
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
@@ -70,12 +77,12 @@ terraform_k8s:
 
 terraform_k8s_destroy:
   image: hashicorp/terraform:${TF_VERSION}
-  stage: destroy
+  stage: destroy  # Use the destroy stage defined above
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
     - cd terraform/kubernetes
     - terraform destroy -input=false -auto-approve
-  needs:
-    - terraform_vpc_destroy
+  # needs:
+  #   - terraform_vpc_destroy
   when: manual
