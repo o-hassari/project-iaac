@@ -124,7 +124,7 @@ terraform_db_postres:
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-      - "apk update && apk add --no-cache curl"
+      - sh -c "apk update && apk add --no-cache curl"
   variables:
     # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "db-postgres"
