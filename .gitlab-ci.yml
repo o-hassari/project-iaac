@@ -1,66 +1,28 @@
-# Stages
-stages:
-  - init
-  - plan
-  - apply
-  - destroy
+# Include GitLab's Terraform base template and SAST for Infrastructure-as-Code
+include:
+  - template: Terraform/Base.gitlab-ci.yml  
+  - template: Jobs/SAST-IaC.gitlab-ci.yml   
 
-# Variables to be shared across all jobs
+# Custom variables shared across all jobs
 variables:
   TF_VERSION: "1.5.0"  # Terraform version
   TF_WORKSPACE: "default"
   TF_INIT_OPTS: "-input=false"
 
-
-# Cache Terraform files
-# cache:
-#   key: ${CI_COMMIT_REF_SLUG}
-#   paths:
-#     - .terraform/
-#     - .terraform.lock.hcl
-
-# Job template for Terraform
-.terraform_template: &terraform_base
-  image: hashicorp/terraform:${TF_VERSION}
-  before_script:
-    - terraform --version
-    - terraform init $TF_INIT_OPTS -backend-config=$TF_BACKEND_CONFIG
-  script:
-    - terraform plan -input=false
-    - terraform apply -input=false -auto-approve
-
-# Job for Backend Container Registry
-terraform_registry_init:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: init
+# Custom job for Backend Container Registry
+terraform_registry:
+  extends: .terraform:base
+  stage: plan  # You can choose init, plan, or apply depending on what you need
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
   script:
     - cd terraform/container_registry
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  when: manual
-
-terraform_registry_plan:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: plan
-  variables:
-    TF_BACKEND_CONFIG: "cregistry-config.hcl"
-  script:
-    - cd terraform/container_registry
     - terraform plan -input=false -out=plan1.tfplan
-  when: manual
-
-terraform_registry_apply:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: apply
-  variables:
-    TF_BACKEND_CONFIG: "cregistry-config.hcl"
-  script:
-    - cd terraform/container_registry
     - terraform apply -input=false -auto-approve plan1.tfplan
-  when: manual
+
 terraform_registry_destroy:
-  image: hashicorp/terraform:${TF_VERSION}
+  extends: .terraform:base
   stage: destroy
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
@@ -68,94 +30,52 @@ terraform_registry_destroy:
     - cd terraform/container_registry
     - terraform destroy -input=false -auto-approve
   when: manual
-
-# Job for Backend VPC
-terraform_vpc_init:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: init
+  
+# Custom job for Backend VPC
+terraform_vpc:
+  extends: .terraform:base
+  stage: plan  # You can choose init, plan, or apply depending on what you need
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
     - cd terraform/vpc
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  when: manual
-
-terraform_vpc_plan:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: plan
-  variables:
-    TF_BACKEND_CONFIG: "vpc-config.hcl"
-  script:
-    - cd terraform/vpc
     - terraform plan -input=false -out=plan2.tfplan
-  when: manual
-
-terraform_vpc_apply:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: apply
-  variables:
-    TF_BACKEND_CONFIG: "vpc-config.hcl"
-  script:
-    - cd terraform/vpc
     - terraform apply -input=false -auto-approve plan2.tfplan
-  when: manual
+
 terraform_vpc_destroy:
-  image: hashicorp/terraform:${TF_VERSION}
+  extends: .terraform:base
   stage: destroy
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
   script:
     - cd terraform/vpc
     - terraform destroy -input=false -auto-approve
-  needs: 
-    - terraform_k8s_destroy
-
   when: manual
 
-# Job for Backend k8s
-terraform_k8s_init:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: init
+# Custom job for Backend Kubernetes
+terraform_k8s:
+  extends: .terraform:base
+  stage: plan  # You can choose init, plan, or apply depending on what you need
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
-    - cd terraform/kuberetes
+    - cd terraform/kubernetes
     - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  # needs: 
-  #   - terraform_registry_apply
-  #   - terraform_vpc_apply
-  when: manual
-
-terraform_k8s_plan:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: plan
-  variables:
-    TF_BACKEND_CONFIG: "k8s-config.hcl"
-  script:
-    - cd terraform/kuberetes
     - terraform plan -input=false -out=plan3.tfplan
-  # needs: 
-  #   - terraform_registry_apply
-  #   - terraform_vpc_apply
-  when: manual
-terraform_k8s_apply:
-  image: hashicorp/terraform:${TF_VERSION}
-  stage: apply
-  variables:
-    TF_BACKEND_CONFIG: "k8s-config.hcl"
-  script:
-    - cd terraform/kuberetes
     - terraform apply -input=false -auto-approve plan3.tfplan
-  # needs: 
-  #   - terraform_registry_apply
-  #   - terraform_vpc_apply
-  when: manual
+  needs:
+    - terraform_registry
+    - terraform_vpc
+
 terraform_k8s_destroy:
-  image: hashicorp/terraform:${TF_VERSION}
+  extends: .terraform:base
   stage: destroy
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
   script:
-    - cd terraform/kuberetes
+    - cd terraform/kubernetes
     - terraform destroy -input=false -auto-approve
+  needs:
+    - terraform_vpc_destroy
   when: manual
