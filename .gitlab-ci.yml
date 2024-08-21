@@ -11,6 +11,7 @@ variables:
   TF_WORKSPACE: "default"
   TF_STATE_NAME: "default"
   TF_INIT_OPTS: "-input=false"
+  GROUP_ID: 87397045
 
 # Custom job for Backend Container Registry
 terraform_registry:
