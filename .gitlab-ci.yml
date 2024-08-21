@@ -113,6 +113,94 @@ terraform_vpc_destroy:
     - terraform destroy -input=false -auto-approve
   when: manual
 
+
+# Custom job for Backend Database Postgres
+terraform_db_postres:
+  stage: plan  # Use the plan stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  variables:
+    # TF_BACKEND_CONFIG: "vpc-config.hcl"
+    TF_STATE_NAME: "db-postgres"
+  script:
+    - cd terraform/database
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform plan -input=false -out=plan2.tfplan
+    - terraform apply -input=false -auto-approve plan2.tfplan
+
+    - export DB_POSTGRES_ADMIN_PWD=$(terraform output -raw admin_postgres_db_pwd) 
+      DB_POSTGRES_COMMAN_PWD=$(terraform output -raw comman_postgres_db_pwd)
+      DB_POSTGRES_COMMAN_PORT=$(terraform output -raw rdb_port)
+      DB_POSTGRES_COMMAN_IP=$(terraform output -raw rdb_private_ip)
+    - |
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_ADMIN_PWD \
+      --form "value=$DB_POSTGRES_ADMIN_PWD" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=true" \
+      --form "environment_scope=*"
+    - |
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PWD \
+      --form "value=$DB_POSTGRES_COMMAN_PWD" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=true" \
+      --form "environment_scope=*"
+
+    - |
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PORT \
+      --form "value=$DB_POSTGRES_COMMAN_PORT" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=true" \
+      --form "environment_scope=*"
+
+    - |
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_IP \
+      --form "value=$DB_POSTGRES_COMMAN_IP" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=true" \
+      --form "environment_scope=*"
+
+terraform_db_postgres_destroy:
+  stage: destroy  # Use the destroy stage defined above
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  variables:
+    # TF_BACKEND_CONFIG: "vpc-config.hcl"
+    TF_STATE_NAME: "postgres"
+  script:
+    - cd terraform/database
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform destroy -input=false -auto-approve
+
+
+
+  when: manual
+
 # Custom job for Backend Kubernetes
 terraform_k8s:
   stage: plan  # Use the plan stage defined above

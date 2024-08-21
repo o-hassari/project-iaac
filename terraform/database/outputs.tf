@@ -1,9 +1,19 @@
+# output "admin_postgres_db_usr" {
+#   description = "admin postgres db cluster user"
+#   value       = random_password.admin_db_password.result
+#   sensitive = true
+# }
 output "admin_postgres_db_pwd" {
   description = "admin postgres db cluster password"
   value       = random_password.admin_db_password.result
   sensitive = true
 }
 
+# output "comman_postgres_db_usr" {
+#   description = "comman app postgres db cluster user"
+#   value       = random_password.comman_db_password.result
+#   sensitive = true
+# }
 output "comman_postgres_db_pwd" {
   description = "comman app postgres db cluster password"
   value       = random_password.comman_db_password.result
