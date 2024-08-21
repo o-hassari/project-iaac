@@ -176,7 +176,8 @@ terraform_db_postres:
 
   needs:
     - terraform_vpc
-
+  when: manual
+  
 terraform_db_postgres_destroy:
   stage: destroy  # Use the destroy stage defined above
   image: 
@@ -231,6 +232,7 @@ terraform_k8s:
   needs:
     # - terraform_registry
     - terraform_vpc
+  when: manual
 
 terraform_k8s_destroy:
   stage: destroy  # Use the destroy stage defined above

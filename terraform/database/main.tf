@@ -3,17 +3,17 @@ resource "random_password" "admin_db_password" {
   special = true
   min_lower = 5
   min_numeric = 4
-  min_special = 2
-  min_upper = 5
+  min_special = 3
+  min_upper = 3
 }
 
 resource "random_password" "comman_db_password" {
-  length  = 10
+  length  = 15
   special = true
   min_lower = 5
   min_numeric = 4
   min_special = 3
-  min_upper = 5
+  min_upper = 3
 }
 
 data "scaleway_vpc" "vpc_name" {
