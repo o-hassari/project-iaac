@@ -122,9 +122,9 @@ terraform_db_postres:
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
+      - apk update && apk add --no-cache curl
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-      - sh -c "apk update && apk add --no-cache curl"
   variables:
     # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "db-postgres"
