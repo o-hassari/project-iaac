@@ -145,9 +145,9 @@ terraform_db_postres:
     - terraform apply -input=false -auto-approve plan2.tfplan
 
     - export DB_POSTGRES_ADMIN_PWD=$(terraform output -raw admin_postgres_db_pwd) 
-      DB_POSTGRES_COMMAN_PWD=$(terraform output -raw comman_postgres_db_pwd)
-      DB_POSTGRES_COMMAN_PORT=$(terraform output -raw rdb_port)
-      DB_POSTGRES_COMMAN_IP=$(terraform output -raw rdb_private_ip)
+    - exoprt DB_POSTGRES_COMMAN_PWD=$(terraform output -raw comman_postgres_db_pwd)
+    - export DB_POSTGRES_COMMAN_PORT=$(terraform output -raw rdb_port)
+    - export DB_POSTGRES_COMMAN_IP=$(terraform output -raw rdb_private_ip)
     - |
       curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
       --form "key=DB_POSTGRES_ADMIN_PWD" \
