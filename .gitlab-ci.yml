@@ -122,13 +122,14 @@ terraform_db_postres:
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
-      - apk update && apk add --no-cache curl
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "db-postgres"
-  script:
+  before_script:
+    - apk update && apk add --no-cache curl
+  script: 
     - cd terraform/database
     - terraform init -input=false
       -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
