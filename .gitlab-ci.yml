@@ -44,6 +44,8 @@ terraform_registry:
     - terraform plan -input=false -out=plan1.tfplan
     - terraform apply -input=false -auto-approve plan1.tfplan
 
+  when: manual
+
 terraform_registry_destroy:
   stage: destroy  # Use the destroy stage defined above
   image: 
