@@ -1,14 +1,9 @@
 # Define custom stages for your CI/CD pipeline
 stages:
-  - init
+  # - init
   - plan
-  - apply
+  # - apply
   - destroy
-
-# Include GitLab's Terraform base template and SAST for Infrastructure-as-Code
-# include:
-#   - template: Terraform/Base.gitlab-ci.yml  
-#   - template: Jobs/SAST-IaC.gitlab-ci.yml   
 
 # Custom variables shared across all jobs
 variables:
@@ -57,6 +52,15 @@ terraform_registry_destroy:
     TF_STATE_NAME: "container_registry"
   script:
     - cd terraform/container_registry
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
   when: manual
   
@@ -97,6 +101,15 @@ terraform_vpc_destroy:
     TF_STATE_NAME: "vpc"
   script:
     - cd terraform/vpc
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
   when: manual
 
@@ -140,6 +153,15 @@ terraform_k8s_destroy:
     TF_STATE_NAME: "kubernetes"
   script:
     - cd terraform/kubernetes
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
   # needs:
   #   - terraform_vpc_destroy
