@@ -12,46 +12,93 @@ variables:
 
 
 # Cache Terraform files
-cache:
-  paths:
-    - .terraform
-    - .terraform.lock.hcl
+# cache:
+#   key: ${CI_COMMIT_REF_SLUG}
+#   paths:
+#     - .terraform/
+#     - .terraform.lock.hcl
 
 # Job template for Terraform
 .terraform_template: &terraform_base
+  image: hashicorp/terraform:${TF_VERSION}
+  before_script:
     - terraform --version
     - terraform init $TF_INIT_OPTS -backend-config=$TF_BACKEND_CONFIG
-    - terraform plan $TF_INIT_OPTS
-    - terraform apply $TF_INIT_OPTS -auto-approve
+  script:
+    - terraform plan -input=false
+    - terraform apply -input=false -auto-approve
 
 # Job for Backend Container Registry
-terraform_registry:
-  stage: deploy_registry
-  image: hashicorp/terraform:${TF_VERSION}
+terraform_registry_init:
+  stage: init
   variables:
     TF_BACKEND_CONFIG: "cregistry-config.hcl"
-  before_script:
-    - cd terraform/container_registry
   script:
-    - *terraform_base
+    - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
+
+
+terraform_registry_plan:
+  stage: plan
+  variables:
+    TF_BACKEND_CONFIG: "cregistry-config.hcl"
+  script:
+    - terraform plan -input=false -out=plan1.tfplan
+
+
+terraform_registry_apply:
+  stage: apply
+  variables:
+    TF_BACKEND_CONFIG: "cregistry-config.hcl"
+  script:
+    - terraform apply -input=false -auto-approve plan1.tfplan
+
 
 # Job for Backend VPC
-terraform_vpc:
-  stage: deploy_vpc
+terraform_vpc_init:
+  stage: init
   variables:
     TF_BACKEND_CONFIG: "vpc-config.hcl"
-  before_script:
-    - cd terraform/vpc
   script:
-    - *terraform_base
+    - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
+
+
+terraform_vpc_plan:
+  stage: plan
+  variables:
+    TF_BACKEND_CONFIG: "vpc-config.hcl"
+  script:
+    - terraform plan -input=false -out=plan2.tfplan
+
+
+terraform_vpc_apply:
+  stage: apply
+  variables:
+    TF_BACKEND_CONFIG: "vpc-config.hcl"
+  script:
+    - terraform apply -input=false -auto-approve plan2.tfplan
+
 
 # Job for Backend k8s
-terraform_k8s:
-  stage: deploy_k8s
+terraform_k8s_init:
+  stage: init
   variables:
     TF_BACKEND_CONFIG: "k8s-config.hcl"
-  before_script:
-    - cd terraform/kubernetes
   script:
-    - *terraform_base
+    - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
+
+
+terraform_k8s_plan:
+  stage: plan
+  variables:
+    TF_BACKEND_CONFIG: "k8s-config.hcl"
+  script:
+    - terraform plan -input=false -out=plan3.tfplan
+
+
+terraform_k8s_apply:
+  stage: apply
+  variables:
+    TF_BACKEND_CONFIG: "k8s-config.hcl"
+  script:
+    - terraform apply -input=false -auto-approve plan3.tfplan
 
