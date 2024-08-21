@@ -19,11 +19,8 @@ cache:
 
 # Job template for Terraform
 .terraform_template: &terraform_base
-  image: hashicorp/terraform:${TF_VERSION}
-  before_script:
     - terraform --version
     - terraform init $TF_INIT_OPTS -backend-config=$TF_BACKEND_CONFIG
-  script:
     - terraform plan $TF_INIT_OPTS
     - terraform apply $TF_INIT_OPTS -auto-approve
 
@@ -36,7 +33,7 @@ terraform_registry:
   before_script:
     - cd terraform/container_registry
   script:
-    - *terraform_template
+    - *terraform_base
 
 # Job for Backend VPC
 terraform_vpc:
@@ -46,7 +43,7 @@ terraform_vpc:
   before_script:
     - cd terraform/vpc
   script:
-    - *terraform_template
+    - *terraform_base
 
 # Job for Backend k8s
 terraform_k8s:
@@ -56,5 +53,5 @@ terraform_k8s:
   before_script:
     - cd terraform/kubernetes
   script:
-    - *terraform_template
+    - *terraform_base
 
