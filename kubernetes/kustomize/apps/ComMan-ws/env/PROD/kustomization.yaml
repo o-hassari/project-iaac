@@ -3,7 +3,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 
 resources:
   - ../../base
-  - postgres.yaml
   - redis.yaml
   - worker.yaml
 
@@ -46,6 +45,10 @@ patches:
       value:
         - configMapRef:
             name: comman-ws-cm-env
+        - configMapRef:
+            name: comman-ws-cm-postgres
+        - secretRef:
+            name: comman-ws-sc-postgres
 
     - op: add 
       path: /spec/template/spec/containers/0/command
@@ -69,12 +72,18 @@ configMapGenerator:
   envs:
     # configfile is used as key
     - configs/.env
+- name: comman-ws-cm-postgres
+  literals:
+    - DB_NAME=comman
+    - DB_USER=comman-db-user
+    - DB_HOST=$DB_POSTGRES_COMMAN_IP
+    - DB_PORT=$DB_POSTGRES_COMMAN_PORT
 
-# secretGenerator:
-# - name: mysecret
-#   literals:
-#   - username=admin
-#   - password=1f2d1e2e67df
+secretGenerator:
+- name: comman-ws-sc-postgres
+  literals:
+  - DB_PASSWORD=$DB_POSTGRES_COMMAN_PWD
+
 #   files:
 #   - longsecret.txt
 
