@@ -1,4 +1,3 @@
-# Define custom stages for your CI/CD pipeline
 stages:
   # - init
   - plan
@@ -15,7 +14,7 @@ variables:
 
 # Custom job for Backend Container Registry
 terraform_registry:
-  stage: plan  # Use the plan stage defined above
+  stage: plan
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
@@ -23,7 +22,6 @@ terraform_registry:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
   variables:
-    # TF_BACKEND_CONFIG: "cregistry-config.hcl"
     TF_STATE_NAME: "container_registry"
   
   script:
@@ -41,9 +39,11 @@ terraform_registry:
     - terraform apply -input=false -auto-approve plan1.tfplan
 
   when: manual
+  only:
+   - main
 
 terraform_registry_destroy:
-  stage: destroy  # Use the destroy stage defined above
+  stage: destroy  
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
@@ -64,17 +64,18 @@ terraform_registry_destroy:
       -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
   when: manual
-  
+  only:
+   - main
+
 # Custom job for Backend VPC
 terraform_vpc:
-  stage: plan  # Use the plan stage defined above
+  stage: plan  
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "vpc"
   script:
     - cd terraform/vpc
@@ -91,16 +92,17 @@ terraform_vpc:
     - terraform apply -input=false -auto-approve plan2.tfplan
   
   when: manual
+  only:
+   - main
 
 terraform_vpc_destroy:
-  stage: destroy  # Use the destroy stage defined above
+  stage: destroy  
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "vpc"
   script:
     - cd terraform/vpc
@@ -115,18 +117,18 @@ terraform_vpc_destroy:
       -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
   when: manual
-
+  only:
+   - main
 
 # Custom job for Backend Database Postgres
 terraform_db_postres:
-  stage: plan  # Use the plan stage defined above
+  stage: plan
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "db-postgres"
   before_script:
     - apk update && apk add --no-cache curl
@@ -141,20 +143,17 @@ terraform_db_postres:
       -backend-config="lock_method=POST"
       -backend-config="unlock_method=DELETE"
       -backend-config="retry_wait_min=5"
+
     - terraform plan -input=false -out=plan2.tfplan
     - terraform apply -input=false -auto-approve plan2.tfplan
 
-    # - export DB_POSTGRES_ADMIN_PWD=$(terraform output -raw admin_postgres_db_pwd) 
-    # - export DB_POSTGRES_COMMAN_PWD=$(terraform output -raw comman_postgres_db_pwd)
-    # - export DB_POSTGRES_COMMAN_PORT=$(terraform output -raw rdb_port)
-    # - export DB_POSTGRES_COMMAN_IP=$(terraform output -raw rdb_private_ip)
     - |
       curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
       --form "key=DB_POSTGRES_ADMIN_PWD" \
       --form "value=$(terraform output -raw admin_postgres_db_pwd)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
-      --form "masked=true" \
+      --form "masked=false" \
       --form "environment_scope=*"
     - |
       curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
@@ -162,7 +161,7 @@ terraform_db_postres:
       --form "value=$(terraform output -raw comman_postgres_db_pwd)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
-      --form "masked=true" \
+      --form "masked=false" \
       --form "environment_scope=*"
 
     - |
@@ -171,7 +170,7 @@ terraform_db_postres:
       --form "value=$(terraform output -raw rdb_port)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
-      --form "masked=true" \
+      --form "masked=false" \
       --form "environment_scope=*"
 
     - |
@@ -180,22 +179,23 @@ terraform_db_postres:
       --form "value=$(terraform output -raw rdb_private_ip)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
-      --form "masked=true" \
+      --form "masked=false" \
       --form "environment_scope=*"
 
   needs:
     - terraform_vpc
   when: manual
+  only:
+   - main
 
 terraform_db_postgres_destroy:
-  stage: destroy  # Use the destroy stage defined above
+  stage: destroy
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    # TF_BACKEND_CONFIG: "vpc-config.hcl"
     TF_STATE_NAME: "db-postgres"
   script:
     - cd terraform/database
@@ -210,20 +210,19 @@ terraform_db_postgres_destroy:
       -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
 
-
-
   when: manual
+  only:
+   - main
 
 # Custom job for Backend Kubernetes
 terraform_k8s:
-  stage: plan  # Use the plan stage defined above
+  stage: plan  
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    # TF_BACKEND_CONFIG: "k8s-config.hcl"
     TF_STATE_NAME: "kubernetes"
   script:
     - cd terraform/kubernetes
@@ -239,19 +238,19 @@ terraform_k8s:
     - terraform plan -input=false -out=plan3.tfplan
     - terraform apply -input=false -auto-approve plan3.tfplan
   needs:
-    # - terraform_registry
     - terraform_vpc
   when: manual
+  only:
+   - main
 
 terraform_k8s_destroy:
-  stage: destroy  # Use the destroy stage defined above
+  stage: destroy  
   image: 
     name: hashicorp/terraform:${TF_VERSION}
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    # TF_BACKEND_CONFIG: "k8s-config.hcl"
     TF_STATE_NAME: "kubernetes"
   script:
     - cd terraform/kubernetes
@@ -265,6 +264,7 @@ terraform_k8s_destroy:
       -backend-config="unlock_method=DELETE"
       -backend-config="retry_wait_min=5"
     - terraform destroy -input=false -auto-approve
-  # needs:
-  #   - terraform_vpc_destroy
+
   when: manual
+  only:
+   - main
