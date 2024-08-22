@@ -222,6 +222,8 @@ terraform_k8s:
     entrypoint:
       - "/usr/bin/env"
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  before_script:
+    - apk update && apk add --no-cache curl
   variables:
     TF_STATE_NAME: "kubernetes"
   script:
