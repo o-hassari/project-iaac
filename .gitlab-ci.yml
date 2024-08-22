@@ -237,6 +237,16 @@ terraform_k8s:
       -backend-config="retry_wait_min=5"
     - terraform plan -input=false -out=plan3.tfplan
     - terraform apply -input=false -auto-approve plan3.tfplan
+
+    - terraform output -raw kubectl_config > kubectl_config
+    - |
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
+      --form "value=$(cat kubectl_config)" \
+      --form "variable_type=file" \
+      --form "protected=false" \
+      --form "masked=false" \
+      --form "environment_scope=*"
+  
   needs:
     - terraform_vpc
   when: manual
@@ -268,3 +278,6 @@ terraform_k8s_destroy:
   when: manual
   only:
    - main
+
+
+
