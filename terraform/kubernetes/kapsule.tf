@@ -6,7 +6,7 @@ resource "scaleway_instance_security_group" "kapsule" {
 
 
   zone = var.region-az-1
-  
+
   inbound_rule {
     action   = "accept"
     protocol = "UDP"
@@ -39,7 +39,7 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
   version = "1.30"
   cni     = "cilium"
 
-  delete_additional_resources = true
+  delete_additional_resources = false
 
 
 

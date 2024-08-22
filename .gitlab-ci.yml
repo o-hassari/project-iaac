@@ -1,112 +1,270 @@
-# Stages
 stages:
-  - init
+  # - init
   - plan
-  - apply
+  # - apply
+  - destroy
 
-# Variables to be shared across all jobs
+# Custom variables shared across all jobs
 variables:
   TF_VERSION: "1.5.0"  # Terraform version
   TF_WORKSPACE: "default"
+  TF_STATE_NAME: "default"
   TF_INIT_OPTS: "-input=false"
+  GROUP_ID: 87397045
 
-
-# Cache Terraform files
-cache:
-  paths:
-    - .terraform
-    - .terraform.lock.hcl
-
-# Job template for Terraform
-.terraform_template: &terraform_base
-  image: hashicorp/terraform:${TF_VERSION}
-  before_script:
-    - terraform --version
-    - terraform init $TF_INIT_OPTS -backend-config=$TF_BACKEND_CONFIG
-  script:
-    - terraform plan -input=false
-    - terraform apply -input=false -auto-approve
-
-# Job for Backend Container Registry
-terraform_registry_init:
-  stage: init
-  variables:
-    TF_BACKEND_CONFIG: "cregistry-config.hcl"
-  script:
-    - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  tags:
-    - terraform
-
-terraform_registry_plan:
+# Custom job for Backend Container Registry
+terraform_registry:
   stage: plan
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
   variables:
-    TF_BACKEND_CONFIG: "cregistry-config.hcl"
+    TF_STATE_NAME: "container_registry"
+  
   script:
+    - cd terraform/container_registry
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
     - terraform plan -input=false -out=plan1.tfplan
-  tags:
-    - terraform
-
-terraform_registry_apply:
-  stage: apply
-  variables:
-    TF_BACKEND_CONFIG: "cregistry-config.hcl"
-  script:
     - terraform apply -input=false -auto-approve plan1.tfplan
-  tags:
-    - terraform
 
-# Job for Backend VPC
-terraform_vpc_init:
-  stage: init
-  variables:
-    TF_BACKEND_CONFIG: "vpc-config.hcl"
-  script:
-    - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  tags:
-    - terraform
+  when: manual
+  only:
+   - main
 
-terraform_vpc_plan:
-  stage: plan
+terraform_registry_destroy:
+  stage: destroy  
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    TF_BACKEND_CONFIG: "vpc-config.hcl"
+    TF_STATE_NAME: "container_registry"
   script:
+    - cd terraform/container_registry
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform destroy -input=false -auto-approve
+  when: manual
+  only:
+   - main
+
+# Custom job for Backend VPC
+terraform_vpc:
+  stage: plan  
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  variables:
+    TF_STATE_NAME: "vpc"
+  script:
+    - cd terraform/vpc
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
     - terraform plan -input=false -out=plan2.tfplan
-  tags:
-    - terraform
-
-terraform_vpc_apply:
-  stage: apply
-  variables:
-    TF_BACKEND_CONFIG: "vpc-config.hcl"
-  script:
     - terraform apply -input=false -auto-approve plan2.tfplan
-  tags:
-    - terraform
+  
+  when: manual
+  only:
+   - main
 
-# Job for Backend k8s
-terraform_k8s_init:
-  stage: init
+terraform_vpc_destroy:
+  stage: destroy  
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    TF_BACKEND_CONFIG: "k8s-config.hcl"
+    TF_STATE_NAME: "vpc"
   script:
-    - terraform init -input=false -backend-config=$TF_BACKEND_CONFIG
-  tags:
-    - terraform
+    - cd terraform/vpc
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform destroy -input=false -auto-approve
+  when: manual
+  only:
+   - main
 
-terraform_k8s_plan:
+# Custom job for Backend Database Postgres
+terraform_db_postres:
   stage: plan
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    TF_BACKEND_CONFIG: "k8s-config.hcl"
-  script:
-    - terraform plan -input=false -out=plan3.tfplan
-  tags:
-    - terraform
+    TF_STATE_NAME: "db-postgres"
+  before_script:
+    - apk update && apk add --no-cache curl
+  script: 
+    - cd terraform/database
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
 
-terraform_k8s_apply:
-  stage: apply
+    - terraform plan -input=false -out=plan2.tfplan
+    - terraform apply -input=false -auto-approve plan2.tfplan
+
+    - |
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
+      --form "key=DB_POSTGRES_ADMIN_PWD" \
+      --form "value=$(terraform output -raw admin_postgres_db_pwd)" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=false" \
+      --form "environment_scope=*"
+    - |
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
+      --form "key=DB_POSTGRES_COMMAN_PWD" \
+      --form "value=$(terraform output -raw comman_postgres_db_pwd)" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=false" \
+      --form "environment_scope=*"
+
+    - |
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
+      --form "key=DB_POSTGRES_COMMAN_PORT" \
+      --form "value=$(terraform output -raw rdb_port)" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=false" \
+      --form "environment_scope=*"
+
+    - |
+      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
+      --form "key=DB_POSTGRES_COMMAN_IP" \
+      --form "value=$(terraform output -raw rdb_private_ip)" \
+      --form "variable_type=env_var" \
+      --form "protected=false" \
+      --form "masked=false" \
+      --form "environment_scope=*"
+
+  needs:
+    - terraform_vpc
+  when: manual
+  only:
+   - main
+
+terraform_db_postgres_destroy:
+  stage: destroy
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
-    TF_BACKEND_CONFIG: "k8s-config.hcl"
+    TF_STATE_NAME: "db-postgres"
   script:
+    - cd terraform/database
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform destroy -input=false -auto-approve
+
+  when: manual
+  only:
+   - main
+
+# Custom job for Backend Kubernetes
+terraform_k8s:
+  stage: plan  
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  variables:
+    TF_STATE_NAME: "kubernetes"
+  script:
+    - cd terraform/kubernetes
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform plan -input=false -out=plan3.tfplan
     - terraform apply -input=false -auto-approve plan3.tfplan
-  tags:
-    - terraform
+  needs:
+    - terraform_vpc
+  when: manual
+  only:
+   - main
+
+terraform_k8s_destroy:
+  stage: destroy  
+  image: 
+    name: hashicorp/terraform:${TF_VERSION}
+    entrypoint:
+      - "/usr/bin/env"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  variables:
+    TF_STATE_NAME: "kubernetes"
+  script:
+    - cd terraform/kubernetes
+    - terraform init -input=false
+      -backend-config="address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME"
+      -backend-config="lock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="unlock_address=https://gitlab.com/api/v4/projects/60552366/terraform/state/$TF_STATE_NAME/lock"
+      -backend-config="username=ossamahassari98" 
+      -backend-config="password=$GITLAB_ACCESS_TOKEN"
+      -backend-config="lock_method=POST"
+      -backend-config="unlock_method=DELETE"
+      -backend-config="retry_wait_min=5"
+    - terraform destroy -input=false -auto-approve
+
+  when: manual
+  only:
+   - main
