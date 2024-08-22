@@ -268,3 +268,6 @@ terraform_k8s_destroy:
   when: manual
   only:
    - main
+
+
+

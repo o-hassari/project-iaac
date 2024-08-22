@@ -31,3 +31,10 @@ if DEBUG:
     ALLOWED_HOSTS = ['*']
 else:
     ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost').replace(' ', '').split(',')
+
+
+### Steps to build and gen template to deploy
+```
+envsubst < PROD/kustomization.yaml > PROD/kustomization.template.yaml
+mv PROD/kustomization.template.yaml PROD/kustomization.yaml
+```
