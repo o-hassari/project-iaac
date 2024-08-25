@@ -50,7 +50,10 @@ deploy_controller:
     - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
     - helm repo update ingress-nginx
     # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
-    - helm upgrade ingress-nginx ingress-nginx/ingress-nginx --install -f .\prod-values.yaml  --namespace ingress-nginx --create-namespace --debug
+    - helm upgrade ingress-nginx ingress-nginx/ingress-nginx --install \ 
+      -f kubernetes/helm/ingress-nginx/prod-values.yaml  \
+      --namespace ingress-nginx --create-namespace \
+      --debug
   when: manual
   only: 
    - main
