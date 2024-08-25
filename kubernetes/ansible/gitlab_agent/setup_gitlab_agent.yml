@@ -1,6 +1,7 @@
-# deploy_helm_chart.yml
 - name: Deploy Helm Chart
   hosts: localhost
+  connection: local
+  gather_facts: false
   tasks:
     - name: Ensure Helm is installed
       ansible.builtin.command: helm version
