@@ -9,7 +9,7 @@
       ignore_errors: yes
 
     - name: Install Helm if not installed
-      ansible.builtin.command: curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+      ansible.builtin.command: curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
       when: helm_installed.rc != 0
 
     - name: Add GitLab Helm repository
