@@ -5,6 +5,7 @@ stages:
 variables:
   K8S_VERSION: 1.30.2
   GROUP_ID: 87397045
+
 .use_context: &use_context
   - export KUBE_CONTEXT=admin@kapsule-multi-az
   - export KUBECONFIG=$KUBECONFIG_FILE
@@ -18,27 +19,11 @@ variables:
       echo "Namespace $NAMESPACE_NAME does not exist."
       kubectl create ns $NAMESPACE_NAME
     fi
-# helm upgrade --install ingress-nginx ingress-nginx \
-#   --repo https://kubernetes.github.io/ingress-nginx \
-#   --namespace ingress-nginx --create-namespace
-
-# C:\helm\helm.exe repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-# C:\helm\helm.exe repo update ingress-nginx
-
-# C:\helm\helm.exe install -f .\prod-values.yaml ingress-nginx ingress-nginx/ingress-nginx --namespace ingress-nginx --create-namespace
-# C:\helm\helm.exe uninstall ingress-nginx --namespace ingress-nginx
 
 deploy_controller:
-  # tags:
-  #   - ocf-agent
   stage: deploy
-  # rules:
-  #   - if: $CI_COMMIT_REF_NAME == "main"
-  #     when: always
-  #environment:
-  #  name: production
   image:
-    name:  alpine/k8s:${K8S_VERSION} #dtzar/helm-kubectl
+    name:  alpine/k8s:${K8S_VERSION}
     entrypoint: ['']
   variables:
     NAMESPACE: ingress-nginx
@@ -46,11 +31,9 @@ deploy_controller:
     - echo "Applying Ingress Ngnix Helm config 🚀"
     - *use_context  
   script:
-    # - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
-
     - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
     - helm repo update ingress-nginx
-    # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
+
     - |
       helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx \
         -f kubernetes/helm/ingress-nginx/prod-values.yaml \
@@ -100,14 +83,7 @@ deploy_controller:
    - main
 
 uninstall_controller:
-  # tags:
-  #   - ocf-agent
   stage: uninstall
-  # rules:
-  #   - if: $CI_COMMIT_REF_NAME == "main"
-  #     when: always
-  #environment:
-  #  name: production
   image:
     name:  alpine/k8s:${K8S_VERSION} #dtzar/helm-kubectl
     entrypoint: ['']
@@ -122,38 +98,4 @@ uninstall_controller:
   when: manual
   only: 
    - main
-
-# deploy_comman:
-#   # tags:
-#   #   - ocf-agent
-#   stage: deploy
-#   # rules:
-#   #   - if: $CI_COMMIT_REF_NAME == "main"
-#   #     when: always
-#   #environment:
-#   #  name: production
-#   image:
-#     name: dtzar/helm-kubectl
-#     entrypoint: ['']
-#   variables:
-#     NAMESPACE: prod-comman
-#   before_script:
-#     - echo "Applying kustomize comman stack🚀"  
-#   script:
-#     - export NAMESPACE_NAME=p-ocf
-#     - export KUBE_CONTEXT=ci-cd-m2/ocf-helm-pkg:app-agent-scaleway
-
-#     - *use_context
-#     - *check_ns
-
-#     - echo "Deploying Helm chart for ocf"
-#     - echo -e "POSTGRES_HOST=${POSTGRES_HOST}\nPOSTGRES_USER=${POSTGRES_USER}\nPOSTGRES_PASSWORD=${POSTGRES_PASSWORD}\nPOSTGRES_DB=${POSTGRES_DB}\nDATABASE=${DATABASE}\nGIN_MODE=release" > ${HELM_CHART_PATH}/files/.env
-
-#     #- echo -e "REGISTRY=${REGISTRY}\nUSERNAME=${USERNAME}\nPASSWORD=${PASSWORD}\nTAG=${TAG}\nPOSTGRES_HOST=${POSTGRES_HOST}\nPOSTGRES_USER=${POSTGRES_USER}\nPOSTGRES_PASSWORD=${POSTGRES_PASSWORD}\nPOSTGRES_DB=${POSTGRES_DB}\nDATABASE=${DATABASE}" > ${HELM_CHART_PATH}/.env && source ${HELM_CHART_PATH}/.env && rm ${HELM_CHART_PATH}/.env
-#     - envsubst < ${HELM_CHART_PATH}/values.yaml > ${HELM_CHART_PATH}/from_env_values.yaml && mv ${HELM_CHART_PATH}/from_env_values.yaml ${HELM_CHART_PATH}/values.yaml
-#     #- cat ${HELM_CHART_PATH}/values.yaml
-#     - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
-
-#   only: 
-#    - main
 
