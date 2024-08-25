@@ -78,6 +78,7 @@
     #   environment:
     #     KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
     - name: Delete GitLab Agent namespace if required
+      become: true
       ansible.builtin.command: >
         kubectl delete namespace gitlab-agent-k8s-runners
       when: uninstall_gitlab_agent is defined and uninstall_gitlab_agent | bool
