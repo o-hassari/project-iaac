@@ -4,18 +4,20 @@ stages:
 setup_gitlab_agent:
   stage: install
   image: 
-    name: dtzar/helm-kubectl
+    name: alpine/k8s #dtzar/helm-kubectl
     entrypoint: ['']
   script:
     - export KUBECONFIG=$(echo $KUBECONFIG_FILE)
     - helm repo add gitlab https://charts.gitlab.io
     - helm repo update
-    - helm upgrade --install k8s-runners gitlab/gitlab-agent --namespace gitlab-agent-k8s-runners \
+    - helm upgrade --install k8s-runners gitlab/gitlab-agent \
+        --namespace gitlab-agent-k8s-runners \
         --create-namespace \
         --set config.token=$GITLAB_AGENT_K8S_TOKEN \
         --set config.kasAddress=wss://kas.gitlab.com \
         --debug
     # - helm install k8s-runners gitlab/gitlab-agent \
+    #     --repo https://charts.gitlab.io
     #     --namespace gitlab-agent-k8s-runners \
     #     --create-namespace \
     #     --set config.token=$GITLAB_AGENT_K8S_TOKEN \
