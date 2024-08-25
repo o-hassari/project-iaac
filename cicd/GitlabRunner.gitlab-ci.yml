@@ -26,7 +26,8 @@ uninstall_gitlab_agent_with_ansible:
     entrypoint: ['']
   before_script:
     - pip install ansible
-    - pip install openshift  
+    - pip install kubernetes
+    # - pip install openshift  
   script:
     - ansible-playbook -i localhost, kubernetes/ansible/gitlab_agent/setup_gitlab_agent.yml -e "uninstall_gitlab_agent=true"
   when: manual
