@@ -76,13 +76,13 @@ configMapGenerator:
   literals:
     - DB_NAME=comman
     - DB_USER=comman-db-user
-    - DB_HOST=$DB_POSTGRES_COMMAN_IP
-    - DB_PORT=$DB_POSTGRES_COMMAN_PORT
+    - DB_HOST=${DB_POSTGRES_COMMAN_IP}
+    - DB_PORT=${DB_POSTGRES_COMMAN_PORT}
 
 secretGenerator:
 - name: comman-ws-sc-postgres
   literals:
-  - DB_PASSWORD=$DB_POSTGRES_COMMAN_PWD
+  - DB_PASSWORD=${DB_POSTGRES_COMMAN_PWD}
 
 #   files:
 #   - longsecret.txt
