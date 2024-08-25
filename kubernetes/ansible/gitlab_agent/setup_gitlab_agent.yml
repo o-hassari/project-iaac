@@ -3,14 +3,27 @@
   connection: local
   gather_facts: false
   tasks:
+
+    - name: Ensure kubectl is installed
+      ansible.builtin.command: kubectl version
+      register: kubectl_installed
+      ignore_errors: yes
+
+    - name: Download kubectl if not installed
+      ansible.builtin.get_url:
+        url: https://dl.k8s.io/release/v1.27.2/bin/linux/amd64/kubectl
+        dest: /tmp/kubectl
+      when: kubectl_installed.rc != 0
+
+    - name: Move Helm binary to /usr/local/bin if Helm is not installed
+      ansible.builtin.command: mv /tmp/kubectl /usr/local/bin/kubectl 
+      become: yes
+      when: kubectl_installed.rc != 0
+
     - name: Ensure Helm is installed
       ansible.builtin.command: helm version
       register: helm_installed
       ignore_errors: yes
-
-    # - name: Install Helm if not installed
-    #   ansible.builtin.command: curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-    #   when: helm_installed.rc != 0
 
     - name: Download Helm tarball if Helm is not installed
       ansible.builtin.get_url:
@@ -57,10 +70,15 @@
       environment:
         KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
 
+    # - name: Delete GitLab Agent namespace if required
+    #   kubernetes.core.k8s:
+    #     state: absent
+    #     namespace: gitlab-agent-k8s-runners
+    #   when: uninstall_gitlab_agent is defined and uninstall_gitlab_agent | bool
+    #   environment:
+    #     KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
     - name: Delete GitLab Agent namespace if required
-      community.kubernetes.k8s:
-        state: absent
-        namespace: gitlab-agent-k8s-runners
+      ansible.builtin.command: >
+        kubectl delete namespace gitlab-agent-k8s-runners
       when: uninstall_gitlab_agent is defined and uninstall_gitlab_agent | bool
-      environment:
-        KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
+      ignore_errors: yes
