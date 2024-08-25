@@ -1,6 +1,6 @@
 include:
-  - local: 'cicd/Terraform.gitalb-ci.yml'
-
+  - local: 'cicd/Terraform.gitlab-ci.yml'
+  - local: 'cicd/Kubernetes.gitlab-ci.yml'
 
 # Create tables DB
 .migrate_model_db: &migrate_model_db
