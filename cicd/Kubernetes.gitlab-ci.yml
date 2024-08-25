@@ -1,5 +1,6 @@
 stages:
   - deploy
+  - unistall
 
 variables:
   K8S_VERSION: 1.30.2
@@ -56,11 +57,52 @@ deploy_controller:
         --namespace ingress-nginx --create-namespace \
         --debug
 
+    # Wait for the service to be assigned an external IP/hostname
+    - echo "Waiting for Load Balancer to be ready..."
+    - |
+      kubectl wait --namespace ingress-nginx \
+        --for=condition=ready svc/ingress-nginx-controller \
+        --timeout=120s
+    
+    # Get the Load Balancer's external IP or DNS
+    - |
+      LB_DNS=$(kubectl get svc ingress-nginx-controller \
+        --namespace ingress-nginx \
+        -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+      echo "Load Balancer DNS/Hostname: $LB_DNS"
+
   when: manual
   only: 
    - main
 
+unistall_controller:
+  # tags:
+  #   - ocf-agent
+  stage: unistall
+  # rules:
+  #   - if: $CI_COMMIT_REF_NAME == "main"
+  #     when: always
+  #environment:
+  #  name: production
+  image:
+    name:  alpine/k8s:${K8S_VERSION} #dtzar/helm-kubectl
+    entrypoint: ['']
+  variables:
+    NAMESPACE: ingress-nginx
+  before_script:
+    - echo "Applying Ingress Ngnix Helm config 🚀"
+    - *use_context  
+  script:
+    # - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
 
+    - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+    - helm repo update ingress-nginx
+    # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
+    - helm uninstall ingress-nginx --namespace ingress-nginx --debug
+
+  when: manual
+  only: 
+   - main
 
 # deploy_comman:
 #   # tags:
