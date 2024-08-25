@@ -1,6 +1,8 @@
 stages:
   - deploy
 
+variables:
+  K8S_VERSION: 1.30.2
 
 .use_context: &use_context
   - export KUBE_CONTEXT=admin@kapsule-multi-az
@@ -35,7 +37,7 @@ deploy_controller:
   #environment:
   #  name: production
   image:
-    name: alpine/helm #dtzar/helm-kubectl
+    name:  alpine/k8s:${K8S_VERSION}⁠ #dtzar/helm-kubectl
     entrypoint: ['']
   variables:
     NAMESPACE: ingress-nginx
@@ -45,8 +47,6 @@ deploy_controller:
   script:
     # - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
 
-    # - *use_context
-    # - *check_ns
     - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
     - helm repo update ingress-nginx
     # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
