@@ -35,7 +35,7 @@ deploy_controller:
   #environment:
   #  name: production
   image:
-    name: dtzar/helm-kubectl
+    name: alpine/helm #dtzar/helm-kubectl
     entrypoint: ['']
   variables:
     NAMESPACE: ingress-nginx
@@ -46,7 +46,7 @@ deploy_controller:
     # - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
 
     # - *use_context
-    # - *check_ns
+    - *check_ns
     - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
     - helm repo update ingress-nginx
     # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
