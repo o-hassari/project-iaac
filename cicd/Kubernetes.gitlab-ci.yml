@@ -3,7 +3,7 @@ stages:
 
 
 .use_context: &use_context
-  - export KUBE_CONTEXT=infrastructure:k8s-runners
+  - export KUBE_CONTEXT=admin@kapsule-multi-az
   - export KUBECONFIG=$KUBECONFIG_FILE
   - kubectl config get-contexts 
   - kubectl config use-context $KUBE_CONTEXT
