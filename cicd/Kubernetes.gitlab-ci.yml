@@ -15,11 +15,11 @@ variables:
 
 .check_ns: &check_ns
   - |
-    if kubectl get namespace $NAMESPACE_NAME >/dev/null 2>&1; then
-      echo "Namespace $NAMESPACE_NAME exists."
+    if kubectl get namespace $NAMESPACE >/dev/null 2>&1; then
+      echo "Namespace $NAMESPACE exists."
     else
-      echo "Namespace $NAMESPACE_NAME does not exist."
-      kubectl create ns $NAMESPACE_NAME
+      echo "Namespace $NAMESPACE does not exist."
+      kubectl create ns $NAMESPACE
     fi
 
 deploy_controller:
@@ -95,6 +95,8 @@ install_registry_pull_secret:
   before_script:
     - echo "Creating Pull Registry Secret 🚀"
     - *use_context  
+    # Delete the secret if it exists
+    - kubectl delete secret sw-pull-secret --ignore-not-found
   script:
     - kubectl create secret docker-registry sw-pull-secret --docker-username=$SCW_CONTAINER_REGISTRY_USR --docker-password=$SCW_CONTAINER_REGISTRY_PWD   
 
