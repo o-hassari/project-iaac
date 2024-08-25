@@ -18,8 +18,8 @@ setup_gitlab_agent:
         --create-namespace \
         --set config.token=$GITLAB_AGENT_K8S_TOKEN \
         --set config.kasAddress=wss://kas.gitlab.com \
-        --debug
-        k8s-runners gitlab/gitlab-agent \
+        --debug\
+        k8s-runners gitlab/gitlab-agent 
 
     # - helm install k8s-runners gitlab/gitlab-agent \
     #     --repo https://charts.gitlab.io
