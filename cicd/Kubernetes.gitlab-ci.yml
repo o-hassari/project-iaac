@@ -75,7 +75,7 @@ deploy_controller:
   only: 
    - main
 
-unistall_controller:
+uninstall_controller:
   # tags:
   #   - ocf-agent
   stage: uninstall
@@ -90,14 +90,9 @@ unistall_controller:
   variables:
     NAMESPACE: ingress-nginx
   before_script:
-    - echo "Applying Ingress Ngnix Helm config 🚀"
+    - echo "Uninstalling Ingress Ngnix Helm 🚀"
     - *use_context  
   script:
-    # - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
-
-    - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-    - helm repo update ingress-nginx
-    # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
     - helm uninstall ingress-nginx --namespace ingress-nginx --debug
 
   when: manual
