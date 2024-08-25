@@ -13,8 +13,8 @@ setup_gitlab_agent:
     - export KUBECONFIG=$(echo $KUBECONFIG_FILE)
     - helm repo add gitlab https://charts.gitlab.io
     - helm repo update
-    - helm upgrade --install k8s-runners gitlab-agent \
-        --repo https://charts.gitlab.io
+    - helm upgrade k8s-runners gitlab/gitlab-agent \
+        --install \
         --namespace gitlab-agent-k8s-runners \
         --create-namespace \
         --set config.token=$GITLAB_AGENT_K8S_TOKEN \
