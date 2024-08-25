@@ -15,10 +15,16 @@
         dest: /tmp/kubectl
       when: kubectl_installed.rc != 0
 
-    - name: Move Helm binary to /usr/local/bin if Helm is not installed
+    - name: Move kubectl binary to /usr/local/bin if Helm is not installed
       ansible.builtin.command: mv /tmp/kubectl /usr/local/bin/kubectl 
       become: yes
       when: kubectl_installed.rc != 0
+
+    - name: Set executable permissions on kubectl binary
+      ansible.builtin.command: chmod +x /usr/local/bin/kubectl
+      become: yes
+      when: kubectl_installed.rc != 0
+
 
     - name: Ensure Helm is installed
       ansible.builtin.command: helm version
@@ -78,7 +84,7 @@
     #   environment:
     #     KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
     - name: Delete GitLab Agent namespace if required
-      become: true
+      become: yes
       ansible.builtin.command: >
         kubectl delete namespace gitlab-agent-k8s-runners
       when: uninstall_gitlab_agent is defined and uninstall_gitlab_agent | bool
