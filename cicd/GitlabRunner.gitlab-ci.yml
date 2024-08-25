@@ -14,7 +14,8 @@ setup_gitlab_agent:
         --namespace gitlab-agent-k8s-runners \
         --create-namespace \
         --set config.token=$GITLAB_AGENT_K8S_TOKEN \
-        --set config.kasAddress=wss://kas.gitlab.com
+        --set config.kasAddress=wss://kas.gitlab.com \
+         --debug
   needs:
     - terraform_k8s
   when: manual
