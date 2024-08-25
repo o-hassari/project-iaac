@@ -8,10 +8,28 @@
       register: helm_installed
       ignore_errors: yes
 
-    - name: Install Helm if not installed
-      ansible.builtin.command: wget https://get.helm.sh/helm-v3.12.0-linux-amd64.tar.gz && tar -zxvf helm-v3.12.0-linux-amd64.tar.gz && sudo mv linux-amd64/helm /usr/local/bin/helm
+    # - name: Install Helm if not installed
+    #   ansible.builtin.command: curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+    #   when: helm_installed.rc != 0
+
+    - name: Download Helm tarball if Helm is not installed
+      ansible.builtin.get_url:
+        url: https://get.helm.sh/helm-v3.12.0-linux-amd64.tar.gz
+        dest: /tmp/helm-v3.12.0-linux-amd64.tar.gz
       when: helm_installed.rc != 0
 
+    - name: Extract Helm tarball if Helm is not installed
+      ansible.builtin.unarchive:
+        src: /tmp/helm-v3.12.0-linux-amd64.tar.gz
+        dest: /tmp/
+        remote_src: yes
+      when: helm_installed.rc != 0
+
+    - name: Move Helm binary to /usr/local/bin if Helm is not installed
+      ansible.builtin.command: mv /tmp/linux-amd64/helm /usr/local/bin/helm
+      become: yes
+      when: helm_installed.rc != 0
+      
     - name: Add GitLab Helm repository
       ansible.builtin.command: helm repo add gitlab https://charts.gitlab.io
       register: helm_repo_added
