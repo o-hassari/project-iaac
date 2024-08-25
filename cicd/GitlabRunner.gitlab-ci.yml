@@ -1,0 +1,24 @@
+stages:
+  - install
+
+setup_gitlab_agent:
+  stage: install
+  needs: [deploy]
+  image: dtzar/helm-kubectl
+  dependencies:
+    - terraform_k8s
+  script:
+    - export KUBECONFIG=$KUBECONFIG
+    - helm repo add gitlab https://charts.gitlab.io
+    - helm repo update
+    - |
+      helm repo add gitlab https://charts.gitlab.io
+      helm repo update
+      helm upgrade --install app-agent-scaleway gitlab/gitlab-agent \
+        --namespace gitlab-agent-app-agent-scaleway \
+        --create-namespace \
+        --set image.tag=v16.9.0-rc2 \
+        --set config.token=glagent-B5xcuZ5yPAUwn7Hr_UsG6DYsoUxjWeYvkFLAj5YLnKyJZLsrPQ \
+        --set config.kasAddress=wss://kas.gitlab.com
+
+  when: manual
