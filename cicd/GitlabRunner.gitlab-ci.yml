@@ -1,10 +1,13 @@
 stages:
   - install
 
+variables:
+  K8S_VERSION: 1.31.0
+
 setup_gitlab_agent:
   stage: install
   image: 
-    name: alpine/k8s #dtzar/helm-kubectl
+    name: alpine/k8s:${K8S_VERSION} #dtzar/helm-kubectl
     entrypoint: ['']
   script:
     - export KUBECONFIG=$(echo $KUBECONFIG_FILE)
