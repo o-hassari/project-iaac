@@ -14,8 +14,8 @@ setup_gitlab_agent_with_ansible:
     - pip install ansible  # Install Ansible in the container
     - pip install openshift  # Optional: Install OpenShift/Kubernetes Python SDK if needed
   script:
-    - ansible-playbook -i localhost, deploy_helm_chart.yml -e "gitlab_agent_k8s_token=$GITLAB_AGENT_K8S_TOKEN"
-
+    - ansible-playbook -i localhost, kubernetes/ansible/gitlab_agent/setup_gitlab_agent.yml -e "gitlab_agent_k8s_token=$GITLAB_AGENT_K8S_TOKEN"
+  when: manual
 
 # setup_gitlab_agent:
 #   stage: install
