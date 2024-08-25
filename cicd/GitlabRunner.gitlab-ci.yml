@@ -3,20 +3,17 @@ stages:
 
 setup_gitlab_agent:
   stage: install
-  image: dtzar/helm-kubectl
-
+  image: 
+    name: dtzar/helm-kubectl
+    entrypoint: ['']
   script:
-    - export KUBECONFIG=$KUBECONFIG
+    - export KUBECONFIG=$(echo $KUBECONFIG_FILE)
     - helm repo add gitlab https://charts.gitlab.io
     - helm repo update
-    - |
-      helm repo add gitlab https://charts.gitlab.io
-      helm repo update
-      helm upgrade --install app-agent-scaleway gitlab/gitlab-agent \
-        --namespace gitlab-agent-app-agent-scaleway \
+    - helm upgrade --install k8s-runners gitlab/gitlab-agent \
+        --namespace gitlab-agent-k8s-runners \
         --create-namespace \
-        --set image.tag=v16.9.0-rc2 \
-        --set config.token=glagent-B5xcuZ5yPAUwn7Hr_UsG6DYsoUxjWeYvkFLAj5YLnKyJZLsrPQ \
+        --set config.token=$GITLAB_AGENT_K8S_TOKEN \
         --set config.kasAddress=wss://kas.gitlab.com
   needs:
     - terraform_k8s
