@@ -3,9 +3,9 @@ stages:
 
 
 .use_context: &use_context
-  - kubectl config get-contexts 
-  - kubectl config use-context $KUBE_CONTEXT
-
+  # - kubectl config get-contexts 
+  # - kubectl config use-context $KUBE_CONTEXT
+  - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
 .check_ns: &check_ns
   - |
     if kubectl get namespace $NAMESPACE_NAME >/dev/null 2>&1; then
@@ -39,20 +39,17 @@ deploy_controller:
   variables:
     NAMESPACE: ingress-nginx
   before_script:
-    - echo "Applying kustomize comman stack🚀"  
+    - echo "Applying Ingress Ngnix Helm config 🚀"
+    - *use_context  
   script:
-    - export KUBE_CONTEXT=ci-cd-m2/ocf-helm-pkg:app-agent-scaleway
+    # - export KUBE_CONTEXT=sdv-projet-d-etude/infrastructure:k8s-runners
 
-    - *use_context
-    - *check_ns
-
-    - echo "Deploying Helm chart for ocf"
-    - echo -e "POSTGRES_HOST=${POSTGRES_HOST}\nPOSTGRES_USER=${POSTGRES_USER}\nPOSTGRES_PASSWORD=${POSTGRES_PASSWORD}\nPOSTGRES_DB=${POSTGRES_DB}\nDATABASE=${DATABASE}\nGIN_MODE=release" > ${HELM_CHART_PATH}/files/.env
-
-    #- echo -e "REGISTRY=${REGISTRY}\nUSERNAME=${USERNAME}\nPASSWORD=${PASSWORD}\nTAG=${TAG}\nPOSTGRES_HOST=${POSTGRES_HOST}\nPOSTGRES_USER=${POSTGRES_USER}\nPOSTGRES_PASSWORD=${POSTGRES_PASSWORD}\nPOSTGRES_DB=${POSTGRES_DB}\nDATABASE=${DATABASE}" > ${HELM_CHART_PATH}/.env && source ${HELM_CHART_PATH}/.env && rm ${HELM_CHART_PATH}/.env
-    - envsubst < ${HELM_CHART_PATH}/values.yaml > ${HELM_CHART_PATH}/from_env_values.yaml && mv ${HELM_CHART_PATH}/from_env_values.yaml ${HELM_CHART_PATH}/values.yaml
-    #- cat ${HELM_CHART_PATH}/values.yaml
-    - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
+    # - *use_context
+    # - *check_ns
+    - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+    - helm repo update ingress-nginx
+    # - helm upgrade ${HELM_RELEASE_NAME}  ${HELM_CHART_PATH} --install --force --debug --namespace ${NAMESPACE_NAME}
+    - helm upgrade ingress-nginx ingress-nginx/ingress-nginx --install -f .\prod-values.yaml  --namespace ingress-nginx --create-namespace --debug
   when: manual
   only: 
    - main

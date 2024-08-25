@@ -1,9 +1,10 @@
 stages:
   - plan
   - install
+  - deploy
   - uninstall
   - destroy
-  - deploy
+
 
 include:
   - local: 'cicd/Terraform.gitlab-ci.yml'
