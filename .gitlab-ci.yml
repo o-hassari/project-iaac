@@ -1,3 +1,9 @@
+stages:
+  - plan
+  - install
+  - destroy
+  - deploy
+
 include:
   - local: 'cicd/Terraform.gitlab-ci.yml'
   - local: 'cicd/Kubernetes.gitlab-ci.yml'
