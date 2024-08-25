@@ -127,7 +127,7 @@ deploy_app_k8s:
     name:  alpine/k8s:${K8S_VERSION}
     entrypoint: ['']
   variables:
-    WORKDIR: kubernetes/kustomize
+    WORKDIR: kubernetes/kustomize/apps
     APP_NAME: ComMan-ws
     ENV: PROD
      
