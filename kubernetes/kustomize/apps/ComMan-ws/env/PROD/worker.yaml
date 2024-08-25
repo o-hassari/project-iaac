@@ -20,6 +20,10 @@ spec:
           envFrom:
           - configMapRef:
               name: comman-ws-cm-env
+          - configMapRef:
+              name: comman-ws-cm-postgres
+          - secretRef:
+              name: comman-ws-sc-postgres
           command:
             - /bin/sh
             - -c

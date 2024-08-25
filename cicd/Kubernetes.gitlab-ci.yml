@@ -1,5 +1,6 @@
 stages:
   - deploy
+  - install
   - uninstall
 
 variables:
@@ -11,6 +12,7 @@ variables:
   - export KUBECONFIG=$KUBECONFIG_FILE
   - kubectl config get-contexts 
   - kubectl config use-context $KUBE_CONTEXT
+
 .check_ns: &check_ns
   - |
     if kubectl get namespace $NAMESPACE_NAME >/dev/null 2>&1; then
@@ -82,6 +84,24 @@ deploy_controller:
   only: 
    - main
 
+
+install_registry_pull_secret:
+  stage: install
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    NAMESPACE: ingress-nginx
+  before_script:
+    - echo "Creating Pull Registry Secret 🚀"
+    - *use_context  
+  script:
+    - kubectl create secret docker-registry sw-pull-secret --docker-username=$SCW_CONTAINER_REGISTRY_USR --docker-password=$SCW_CONTAINER_REGISTRY_PWD   
+
+  when: manual
+  only: 
+   - main
+
 uninstall_controller:
   stage: uninstall
   image:
@@ -99,3 +119,29 @@ uninstall_controller:
   only: 
    - main
 
+
+deploy_app_k8s:
+
+  stage: deploy
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    WORKDIR: kubernetes/kustomize
+    APP_NAME: ComMan-ws
+    ENV: PROD
+     
+  before_script:
+    - echo "Applying Kustomize  🚀"
+    - *use_context  
+  script:
+    - envsubst < $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml > $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml
+    - mv $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml
+    - export NAMESPACE=$(grep 'namespace:' $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml | awk '{print $2}')
+    - *check_ns
+    - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
+    
+
+  when: manual
+  only: 
+   - main

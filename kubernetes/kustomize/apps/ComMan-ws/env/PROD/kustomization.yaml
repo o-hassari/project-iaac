@@ -23,7 +23,7 @@ patches:
   patch: |-
     - op: replace 
       path: /spec/rules/0/host
-      value: comman-ws.51-159-9-20.lb.nl-ams.scw.cloud
+      value: comman-ws.${SCW_K8S_LB_DNS}
     - op: replace 
       path: /spec/rules/0/http/paths/0/backend/service/port/number
       value: 8000
