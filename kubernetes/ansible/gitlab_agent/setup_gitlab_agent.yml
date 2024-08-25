@@ -29,7 +29,7 @@
       ansible.builtin.command: mv /tmp/linux-amd64/helm /usr/local/bin/helm
       become: yes
       when: helm_installed.rc != 0
-      
+
     - name: Add GitLab Helm repository
       ansible.builtin.command: helm repo add gitlab https://charts.gitlab.io
       register: helm_repo_added
@@ -46,5 +46,13 @@
         --create-namespace
         --set config.token={{ gitlab_agent_k8s_token }}
         --set config.kasAddress=wss://kas.gitlab.com
+      when: uninstall_gitlab_agent is not defined or not uninstall_gitlab_agent
+      environment:
+        KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
+
+    - name: Uninstall GitLab Agent Helm Chart if required
+      ansible.builtin.command:
+        cmd: helm uninstall k8s-runners --namespace gitlab-agent-k8s-runners
+      when: uninstall_gitlab_agent is defined and uninstall_gitlab_agent | bool    
       environment:
         KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
