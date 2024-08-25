@@ -37,7 +37,7 @@ deploy_controller:
   #environment:
   #  name: production
   image:
-    name:  alpine/k8s:${K8S_VERSION}⁠ #dtzar/helm-kubectl
+    name:  alpine/k8s:${K8S_VERSION} #dtzar/helm-kubectl
     entrypoint: ['']
   variables:
     NAMESPACE: ingress-nginx
