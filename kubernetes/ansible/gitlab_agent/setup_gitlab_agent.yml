@@ -1,0 +1,31 @@
+# deploy_helm_chart.yml
+- name: Deploy Helm Chart
+  hosts: localhost
+  tasks:
+    - name: Ensure Helm is installed
+      ansible.builtin.command: helm version
+      register: helm_installed
+      ignore_errors: yes
+
+    - name: Install Helm if not installed
+      ansible.builtin.command: curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+      when: helm_installed.rc != 0
+
+    - name: Add GitLab Helm repository
+      ansible.builtin.command: helm repo add gitlab https://charts.gitlab.io
+      register: helm_repo_added
+
+    - name: Update Helm repositories
+      ansible.builtin.command: helm repo update
+      when: helm_repo_added.changed
+
+    - name: Install or Upgrade GitLab Agent Helm Chart
+      ansible.builtin.command: >
+        helm upgrade --install k8s-runners gitlab-agent
+        --repo https://charts.gitlab.io
+        --namespace gitlab-agent-k8s-runners
+        --create-namespace
+        --set config.token={{ gitlab_agent_k8s_token }}
+        --set config.kasAddress=wss://kas.gitlab.com
+      environment:
+        KUBECONFIG: "{{ lookup('env', 'KUBECONFIG_FILE') }}"
