@@ -10,12 +10,18 @@ setup_gitlab_agent:
     - export KUBECONFIG=$(echo $KUBECONFIG_FILE)
     - helm repo add gitlab https://charts.gitlab.io
     - helm repo update
-    - helm upgrade --install k8s-runners gitlab/gitlab-agent \
+    # - helm upgrade --install k8s-runners gitlab/gitlab-agent \
+    #     --namespace gitlab-agent-k8s-runners \
+    #     --create-namespace \
+    #     --set config.token=$GITLAB_AGENT_K8S_TOKEN \
+    #     --set config.kasAddress=wss://kas.gitlab.com \
+    #     --debug
+    - helm install k8s-runners gitlab/gitlab-agent \
         --namespace gitlab-agent-k8s-runners \
         --create-namespace \
         --set config.token=$GITLAB_AGENT_K8S_TOKEN \
         --set config.kasAddress=wss://kas.gitlab.com \
-         --debug
+        --debug
   needs:
     - terraform_k8s
   when: manual
