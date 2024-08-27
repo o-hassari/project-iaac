@@ -147,16 +147,14 @@ terraform_db_postres:
     - terraform apply -input=false -auto-approve plan2.tfplan
 
     - |
-      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
-      --form "key=DB_POSTGRES_ADMIN_PWD" \
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_ADMIN_PWD \
       --form "value=$(terraform output -raw admin_postgres_db_pwd)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
       --form "masked=false" \
       --form "environment_scope=*"
     - |
-      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
-      --form "key=DB_POSTGRES_COMMAN_PWD" \
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PWD \
       --form "value=$(terraform output -raw comman_postgres_db_pwd)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
@@ -164,8 +162,7 @@ terraform_db_postres:
       --form "environment_scope=*"
 
     - |
-      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
-      --form "key=DB_POSTGRES_COMMAN_PORT" \
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_PORT \
       --form "value=$(terraform output -raw rdb_port)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
@@ -173,8 +170,7 @@ terraform_db_postres:
       --form "environment_scope=*"
 
     - |
-      curl -s -XPOST -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables \
-      --form "key=DB_POSTGRES_COMMAN_IP" \
+      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/DB_POSTGRES_COMMAN_IP \
       --form "value=$(terraform output -raw rdb_private_ip)" \
       --form "variable_type=env_var" \
       --form "protected=false" \
