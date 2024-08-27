@@ -1,35 +1,35 @@
-resource "scaleway_instance_security_group" "kapsule" {
-  name                    = "kubernetes ${split("/", scaleway_k8s_cluster.kapsule_multi_az.id)[1]}"
-  inbound_default_policy  = "drop"
-  outbound_default_policy = "accept"
-  stateful                = true
+# resource "scaleway_instance_security_group" "kapsule" {
+#   name                    = "kubernetes ${split("/", scaleway_k8s_cluster.kapsule_multi_az.id)[1]}"
+#   inbound_default_policy  = "drop"
+#   outbound_default_policy = "accept"
+#   stateful                = true
 
 
-  zone = var.region-az-1
+#   zone = var.region-az-1
 
-  inbound_rule {
-    action   = "accept"
-    protocol = "UDP"
-    port     = "500"
-  }
+#   inbound_rule {
+#     action   = "accept"
+#     protocol = "UDP"
+#     port     = "500"
+#   }
 
 
-  # SMTP rule on port 25
-  inbound_rule {
-    action   = "accept"
-    protocol = "TCP"
-    port     = "25"
-  }
+#   # SMTP rule on port 25
+#   inbound_rule {
+#     action   = "accept"
+#     protocol = "TCP"
+#     port     = "25"
+#   }
 
-  # Submission rule on port 587
-  inbound_rule {
-    action   = "accept"
-    protocol = "TCP"
-    port     = "587"
-  }
+#   # Submission rule on port 587
+#   inbound_rule {
+#     action   = "accept"
+#     protocol = "TCP"
+#     port     = "587"
+#   }
 
-  depends_on              = [scaleway_k8s_cluster.kapsule_multi_az]
-}
+#   depends_on              = [scaleway_k8s_cluster.kapsule_multi_az]
+# }
 
 resource "scaleway_k8s_cluster" "kapsule_multi_az" {
   name = "kapsule-multi-az"
@@ -61,7 +61,7 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
 
   private_network_id = scaleway_vpc_private_network.pn_a.id
 
-  depends_on = [ scaleway_vpc_private_network.pn_a, scaleway_instance_security_group.kapsule]
+  depends_on = [ scaleway_vpc_private_network.pn_a,  scaleway_vpc_public_gateway.pgw]
 }
 
 resource "scaleway_k8s_pool" "pool-multi-az" {
