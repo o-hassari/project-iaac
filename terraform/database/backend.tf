@@ -1,9 +1,9 @@
-terraform {
-  backend "http" {
-  }
-}
-
 # terraform {
-#   backend "local" {
+#   backend "http" {
 #   }
 # }
+
+terraform {
+  backend "local" {
+  }
+}

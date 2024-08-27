@@ -38,3 +38,5 @@ else:
 envsubst < PROD/kustomization.yaml > PROD/kustomization.template.yaml
 mv PROD/kustomization.template.yaml PROD/kustomization.yaml
 ```
+
+export KUBECONFIG=/c/Users/ossam/Downloads/kubeconfig-kapsule-multi-az.yaml

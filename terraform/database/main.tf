@@ -16,13 +16,17 @@ resource "random_password" "comman_db_password" {
   min_upper = 3
 }
 
-data "scaleway_vpc" "vpc_name" {
-  name = "vpc_infra_prj_m2"
-}
-resource "scaleway_vpc_private_network" "pn_db" {
-    name = "subnet_db"
-    tags = ["prod","k8s","tf","pn","postgres"]
-    vpc_id = data.scaleway_vpc.vpc_name.id
+# data "scaleway_vpc" "vpc_name" {
+#   name = "vpc_infra_prj_m2"
+# }
+# resource "scaleway_vpc_private_network" "pn_db" {
+#     name = "subnet_db"
+#     tags = ["prod","k8s","tf","pn","postgres"]
+#     vpc_id = data.scaleway_vpc.vpc_name.id
+# }
+
+data "scaleway_vpc_private_network" "pn_k8s" {
+  name = "subnet_k8s"
 }
 
 resource "scaleway_rdb_instance" "main" {
@@ -32,7 +36,7 @@ resource "scaleway_rdb_instance" "main" {
   is_ha_cluster  = true
   
   private_network {
-    pn_id = scaleway_vpc_private_network.pn_db.id
+    pn_id = data.scaleway_vpc_private_network.pn_k8s
     enable_ipam = true
   }
 
