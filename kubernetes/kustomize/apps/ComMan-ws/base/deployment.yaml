@@ -2,12 +2,15 @@
   path: /spec/template/spec/containers/0/name
   value: comman-ws
 
-# - op: add
-#   path: /spec/template/spec/topologySpreadConstraints
-#   value:
-#     - labelSelector:
-#         matchExpressions:
-#         - key: apps
-#           operator: In 
-#           values:
-#           - comman-api
+- op: add
+  path: /spec/template/spec/topologySpreadConstraints
+  value:
+    - labelSelector:
+        matchExpressions:
+        - key: apps
+          operator: In 
+          values:
+          - comman-api
+      maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: ScheduleAnyway
