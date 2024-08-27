@@ -55,7 +55,7 @@ patches:
       value:
         - /bin/sh
         - -c
-        - "python src/manage.py createsuperuser --noinput && python src/manage.py runserver 0.0.0.0:3000"
+        - "python src/manage.py runserver 0.0.0.0:3000"
 
     - op: replace 
       path: /spec/template/spec/containers/0/resources
