@@ -36,7 +36,7 @@ resource "scaleway_rdb_instance" "main" {
   is_ha_cluster  = true
   
   private_network {
-    pn_id = data.scaleway_vpc_private_network.pn_k8s
+    pn_id = data.scaleway_vpc_private_network.pn_k8s.id
     enable_ipam = true
   }
 
