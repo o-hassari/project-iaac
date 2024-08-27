@@ -11,19 +11,3 @@ include:
   - local: 'cicd/GitlabRunner.gitlab-ci.yml'
   - local: 'cicd/Kubernetes.gitlab-ci.yml'
 
-# Create tables DB
-.migrate_model_db: &migrate_model_db
-  - python src/manage.py migrate
-
-# Create SuperUser Django
-.dj_superuser: &dj_superuser
-  # - python src/manage.py createsuperuser --noinput
-  - echo "Checking for existing superuser..."
-  - |
-    python src/manage.py shell -c "from django.contrib.auth.models import User; exit(0) if User.objects.filter(is_superuser=True).exists() else exit(1)"
-    if [ $? -ne 0 ]; then
-      echo "No superuser found. Creating one..."
-      python manage.py createsuperuser --noinput --username admin --email admin@example.com
-    else
-      echo "Superuser already exists."
-    fi

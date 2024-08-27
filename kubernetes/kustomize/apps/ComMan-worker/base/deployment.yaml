@@ -1,0 +1,16 @@
+- op: add
+  path: /spec/template/spec/containers/0/name
+  value: comman-worker
+
+- op: add
+  path: /spec/template/spec/topologySpreadConstraints
+  value:
+    - labelSelector:
+        matchExpressions:
+        - key: apps
+          operator: In 
+          values:
+          - comman-worker
+      maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: ScheduleAnyway
