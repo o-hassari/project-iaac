@@ -61,7 +61,7 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
 
   private_network_id = scaleway_vpc_private_network.pn_a.id
 
-  depends_on = [ scaleway_vpc_private_network.pn_a ]
+  depends_on = [ scaleway_vpc_private_network.pn_a, scaleway_vpc_public_gateway.pgw]
 }
 
 resource "scaleway_k8s_pool" "pool-multi-az" {
