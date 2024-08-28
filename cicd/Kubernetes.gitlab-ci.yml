@@ -7,7 +7,7 @@ stages:
 variables:
   K8S_VERSION: 1.30.2
   GROUP_ID: 87397045
-  KUBE_CONTEXT: sdv-projet-d-etude/infrastructure::k8s-runners
+  KUBE_CONTEXT: sdv-projet-d-etude/infrastructure:k8s-runners
 
 .use_context: &use_context
   # - export KUBE_CONTEXT=admin@kapsule-multi-az
