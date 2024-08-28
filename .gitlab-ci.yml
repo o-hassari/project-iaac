@@ -1,6 +1,7 @@
 stages:
   - plan
   - install
+  - init
   - deploy
   - uninstall
   - destroy

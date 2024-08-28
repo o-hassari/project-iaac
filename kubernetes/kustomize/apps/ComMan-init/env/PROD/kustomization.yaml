@@ -1,0 +1,96 @@
+kind: Kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+
+resources:
+  - ../../base
+  - redis.yaml
+  - worker.yaml
+
+namespace: prod-comman
+
+images:
+  - name: main 
+    newName: rg.nl-ams.scw.cloud/ns-prj-sw/comman-image-python
+    newTag: latest
+
+
+patches:
+- target:
+    kind: Job 
+    name: job 
+  patch: |-
+    - op: replace 
+      path: /spec/template/spec/containers/0/ports/0/containerPort
+      value: 3000
+
+    - op: add 
+      path: /spec/template/spec/containers/0/envFrom
+      value:
+        - configMapRef:
+            name: comman-ws-cm-env
+        - configMapRef:
+            name: comman-ws-cm-postgres
+        - secretRef:
+            name: comman-ws-sc-postgres
+        - secretRef:
+            name: comman-ws-sc-django-su
+    
+    - op: add
+      path: /spec/template/spec/containers/0
+      value:
+        volumeMounts:
+          - mountPath: /home/comman/superuser.sh
+            name: comman-ws-cm-init-su-django
+            subPath: superuser.sh
+    
+    - op: add 
+      path: /spec/template/spec/containers/0/command
+      value:
+        - /bin/sh
+        - -c
+        - "python src/manage.py migrate && ./superuser.sh"
+
+    - op: replace 
+      path: /spec/template/spec/containers/0/resources
+      value: 
+        requests:
+          memory: "1Gi"
+          cpu: "500m"
+        limits:
+          memory: "1Gi"
+          cpu: "500m"
+
+    - op: add
+      path: /spec/template/spec
+      value:
+        volumes:
+          - name: comman-ws-cm-init-su-django
+            configMap:
+              name: comman-ws-cm-init-su-django
+              defaultMode: 0777
+
+configMapGenerator:
+- name: comman-ws-cm-postgres
+  literals:
+    - DB_NAME=comman
+    - DB_USER=comman-db-user
+    - DB_HOST=${DB_POSTGRES_COMMAN_IP}
+    - DB_PORT=${DB_POSTGRES_COMMAN_PORT}
+
+- name: comman-ws-cm-init-su-django
+  files:
+    - configs/superuser.sh
+
+secretGenerator:
+- name: comman-ws-sc-postgres
+  literals:
+  - DB_PASSWORD=${DB_POSTGRES_COMMAN_PWD}
+
+- name: comman-ws-sc-django-su
+  literals:
+  - DJANGO_SUPERUSER_PASSWORD=password
+  - DJANGO_SUPERUSER_USERNAME=admin
+  - DJANGO_SUPERUSER_EMAIL=ossamahassari98@gmail.com
+
+generatorOptions:
+  disableNameSuffixHash: true
