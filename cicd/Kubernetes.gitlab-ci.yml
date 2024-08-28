@@ -110,7 +110,7 @@ install_registry_pull_secret:
     NAMESPACE: ingress-nginx
   before_script:
     - echo "Creating Pull Registry Secret 🚀"
-    # - *use_context  
+    - *use_context  
     # Delete the secret if it exists
     - kubectl delete secret sw-pull-secret --ignore-not-found
   script:
