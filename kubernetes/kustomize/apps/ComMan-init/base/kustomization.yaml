@@ -1,0 +1,24 @@
+kind: Kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+
+resources:
+  - ../../../resources/jobs
+
+commonLabels:
+  app: comman-init
+
+namePrefix: comman-
+
+patches:
+- target:
+    kind: Job  
+    name: job 
+  patch: |-
+    - op: replace
+      path: /metadata/name
+      value: init-db
+
+# - target:
+#     kind: Job
+#     name: job
+#   path: job.yaml
