@@ -1,0 +1,23 @@
+concurrent = 1
+check_interval = 0
+
+[session_server]
+  session_timeout = 1800
+
+[[runners]]
+  name = "docker-runner"
+  url = "https://gitlab.com/"
+  token = "glrt-s_zfegL3tGJzpt5B2pqS"
+  executor = "docker"
+  tags = ["docker", "linux", "production"]  # Add your tags here
+  [runners.custom_build_dir]
+  [runners.cache]
+  [runners.docker]
+    tls_verify = false
+    image = "alpine:latest" # You can set your desired base image here
+    privileged = true
+    disable_entrypoint_overwrite = false
+    oom_kill_disable = false
+    disable_cache = false
+    volumes = ["/cache"]
+    shm_size = 0
