@@ -21,8 +21,6 @@ patches:
       path: /spec/template/spec/containers/0/envFrom
       value:
         - configMapRef:
-            name: comman-ws-cm-env
-        - configMapRef:
             name: comman-ws-cm-postgres
         - secretRef:
             name: comman-ws-sc-postgres
@@ -68,6 +66,7 @@ configMapGenerator:
     - DB_USER=comman-db-user
     - DB_HOST=${DB_POSTGRES_COMMAN_IP}
     - DB_PORT=${DB_POSTGRES_COMMAN_PORT}
+    - SECRET_KEY=MY_SECRET_JWT_KEY
 
 - name: comman-ws-cm-init-su-django
   files:

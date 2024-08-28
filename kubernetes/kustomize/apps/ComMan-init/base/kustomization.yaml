@@ -24,7 +24,7 @@ patches:
       path: /metadata/name
       value: init
 
-# - target:
-#     kind: Job
-#     name: job
-#   path: job.yaml
+- target:
+    kind: Job
+    name: job
+  path: job.yaml
