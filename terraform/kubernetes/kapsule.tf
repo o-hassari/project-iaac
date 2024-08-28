@@ -39,7 +39,7 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
   version = "1.30"
   cni     = "cilium"
 
-  delete_additional_resources = false
+  delete_additional_resources = true
 
 
 
