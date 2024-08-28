@@ -9,6 +9,12 @@ commonLabels:
 
 namePrefix: comman-
 
+
+images:
+  - name: main 
+    newName: rg.nl-ams.scw.cloud/ns-prj-sw/comman-image-python
+    newTag: latest
+
 patches:
 - target:
     kind: Job  
@@ -16,7 +22,7 @@ patches:
   patch: |-
     - op: replace
       path: /metadata/name
-      value: init-db
+      value: init
 
 # - target:
 #     kind: Job

@@ -17,10 +17,6 @@ patches:
     kind: Job 
     name: job 
   patch: |-
-    - op: replace 
-      path: /spec/template/spec/containers/0/ports/0/containerPort
-      value: 3000
-
     - op: add 
       path: /spec/template/spec/containers/0/envFrom
       value:
@@ -34,12 +30,11 @@ patches:
             name: comman-ws-sc-django-su
     
     - op: add
-      path: /spec/template/spec/containers/0
+      path: /spec/template/spec/containers/0/volumeMounts
       value:
-        volumeMounts:
-          - mountPath: /home/comman/superuser.sh
-            name: comman-ws-cm-init-su-django
-            subPath: superuser.sh
+        - mountPath: /home/comman/superuser.sh
+          name: comman-ws-cm-init-su-django
+          subPath: superuser.sh
     
     - op: add 
       path: /spec/template/spec/containers/0/command
@@ -59,13 +54,12 @@ patches:
           cpu: "500m"
 
     - op: add
-      path: /spec/template/spec
+      path: /spec/template/spec/volumes
       value:
-        volumes:
-          - name: comman-ws-cm-init-su-django
-            configMap:
-              name: comman-ws-cm-init-su-django
-              defaultMode: 0777
+        - name: comman-ws-cm-init-su-django
+          configMap:
+            name: comman-ws-cm-init-su-django
+            defaultMode: 0777
 
 configMapGenerator:
 - name: comman-ws-cm-postgres
