@@ -1,0 +1,5 @@
+
+ci_access:
+  # This agent is accessible from CI jobs in projects in these groups
+  groups:
+  - id: sdv-projet-d-etude/infrastructure
