@@ -489,7 +489,7 @@ ingress:
   pathType: ImplementationSpecific
   ## @param ingress.apiVersion Override API Version (automatically detected if not set)
   ##
-  apiVersion: "v1"
+  apiVersion: "networking.k8s.io/v1"
   ## @param ingress.hostname When the ingress is enabled, a host pointing to this will be created
   ##
   hostname: grafana.${SCW_K8S_LB_DNS}
