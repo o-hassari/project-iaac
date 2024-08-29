@@ -139,7 +139,7 @@ deploy_grafana:
     - *use_context
     - *check_ns  
   script:
-    - GRAFANA_ADM_PWD=$(echo -n "${GRAFANA_ADMIN_PWD}" | base64)
+    # - GRAFANA_ADM_PWD=$(echo -n "${GRAFANA_ADMIN_PWD}" | base64)
     - envsubst < $WORKDIR/admin-password-secret.yaml > $WORKDIR/manifest.yaml
     - kubectl apply -f $WORKDIR/manifest.yaml
     - helm repo add bitnami https://charts.bitnami.com/bitnami
