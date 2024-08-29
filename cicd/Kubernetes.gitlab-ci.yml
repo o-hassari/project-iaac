@@ -101,6 +101,31 @@ deploy_controller:
    - main
 
 
+deploy_prometheus:
+  stage: deploy
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    NAMESPACE: prometheus
+  before_script:
+    - echo "Applying prometheus Helm config 🚀"
+    - *use_context  
+  script:
+    - helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+    - helm repo update
+
+    - |
+      helm upgrade --install prometheus prometheus-community/prometheus \
+        --namespace $NAMESPACE --create-namespace \
+        --debug
+    
+
+  when: manual
+  only: 
+   - main
+
+
 install_registry_pull_secret:
   stage: install
   image:
