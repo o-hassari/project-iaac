@@ -145,6 +145,8 @@ deploy_grafana:
     - helm repo add bitnami https://charts.bitnami.com/bitnami
     - helm repo update
 
+    - envsubst < $WORKDIR/prod-values.yaml > $WORKDIR/values.template.yaml && mv $WORKDIR/values.template.yaml $WORKDIR/prod-values.yaml
+
     - |
       helm upgrade --install grafana bitnami/grafana --version $VERSION \
         -f $WORKDIR/prod-values.yaml \
