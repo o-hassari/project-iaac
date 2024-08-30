@@ -236,7 +236,7 @@ uninstall_controller:
    - main
 
 uninstall_prometheus:
-  stage: deploy
+  stage: uninstall
   image:
     name:  alpine/k8s:${K8S_VERSION}
     entrypoint: ['']
@@ -256,7 +256,7 @@ uninstall_prometheus:
 
 
 uninstall_grafana:
-  stage: deploy
+  stage: uninstall
   image:
     name:  alpine/k8s:${K8S_VERSION}
     entrypoint: ['']
