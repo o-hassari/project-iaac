@@ -34,11 +34,11 @@ config:
 ## @param dashboardsProvider.configMapName Name of a ConfigMap containing a custom dashboard provider
 ##
 dashboardsProvider:
-  enabled: true
+  enabled: false
   ## Important to set the Path to "/opt/bitnami/grafana/dashboards"
   ## Evaluated as a template.
   ##
-  configMapName: "dashboards"
+  configMapName: ""
 ## @param dashboardsConfigMaps Array with the names of a series of ConfigMaps containing dashboards files
 ## They will be mounted by the default dashboard provider if it is enabled
 ## Use an array with the configMap names.
@@ -381,7 +381,16 @@ grafana:
   ##     subPath: file-name.extension (optional)
   ##     readOnly: true
   ##
-  extraConfigmaps: []
+  # extraConfigmaps: []
+  extraConfigmaps:
+    - name: dashboards
+      mountPath: /opt/bitnami/grafana/dashboards/17616_rev2.json
+      subPath: 17616_rev2.json
+      readOnly: false
+    - name: dashboards
+      mountPath: /opt/bitnami/grafana/dashboards/18283_rev1.json
+      subPath: 18283_rev1.json
+      readOnly: false
   ## @param grafana.command Override default container command (useful when using custom images)
   ##
   command: []
