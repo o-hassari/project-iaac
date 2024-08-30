@@ -38,7 +38,7 @@ dashboardsProvider:
   ## Important to set the Path to "/opt/bitnami/grafana/dashboards"
   ## Evaluated as a template.
   ##
-  configMapName: ""
+  configMapName: "dashboards"
 ## @param dashboardsConfigMaps Array with the names of a series of ConfigMaps containing dashboards files
 ## They will be mounted by the default dashboard provider if it is enabled
 ## Use an array with the configMap names.
@@ -52,13 +52,13 @@ dashboardsProvider:
 ##     folderName: bar
 ##     fileName: myotherdashboard.json
 ##
-  dashboardsConfigMaps: #[]
-    - configMapName: dashboards
-      folderName: django
-      fileName: 17616_rev2.json
-    - configMapName: dashboards
-      folderName: Kubernetes
-      fileName: 18283_rev1.json
+  # dashboardsConfigMaps: #[]
+  #   - configMapName: dashboards
+  #     folderName: django
+  #     fileName: 17616_rev2.json
+  #   - configMapName: dashboards
+  #     folderName: Kubernetes
+  #     fileName: 18283_rev1.json
 ## Import datasources from an externally-managed secret, or a secret definition set via Helm values.
 ##
 datasources:
