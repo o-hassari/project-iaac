@@ -52,13 +52,13 @@ dashboardsProvider:
 ##     folderName: bar
 ##     fileName: myotherdashboard.json
 ##
-dashboardsConfigMaps: #[]
-  - configMapName: dashboards
-    folderName: django
-    fileName: 17616_rev2.json
-  - configMapName: dashboards
-    folderName: Kubernetes
-    fileName: 18283_rev1.json
+# dashboardsConfigMaps: #[]
+#   - configMapName: dashboards
+#     folderName: django
+#     fileName: 17616_rev2.json
+#   - configMapName: dashboards
+#     folderName: Kubernetes
+#     fileName: 18283_rev1.json
 ## Import datasources from an externally-managed secret, or a secret definition set via Helm values.
 ##
 datasources:
