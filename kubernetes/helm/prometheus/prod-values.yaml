@@ -1211,6 +1211,10 @@ serverFiles:
             action: replace
             target_label: node
 
+      - job_name: 'comman-api'
+        metrics_path: /prometheus/metrics
+        static_configs:
+          - targets: ['comman-api-service.prod-comman.svc.cluster.local:8000']
 # adds additional scrape configs to prometheus.yml
 # must be a string so you have to add a | after extraScrapeConfigs:
 # example adds prometheus-blackbox-exporter scrape config
@@ -1229,11 +1233,11 @@ serverFiles:
 #   #       target_label: instance
 #   #     - target_label: __address__
 #   #       replacement: prometheus-blackbox-exporter:9115
-extraScrapeConfigs:
-  - job_name: 'comman-api'
-    metrics_path: /prometheus/metrics
-    static_configs:
-      - targets: ['comman-api-service.prod-comman.svc.cluster.local:8000']
+# extraScrapeConfigs:
+#   - job_name: 'comman-api'
+#     metrics_path: /prometheus/metrics
+#     static_configs:
+#       - targets: ['comman-api-service.prod-comman.svc.cluster.local:8000']
 
 # Adds option to add alert_relabel_configs to avoid duplicate alerts in alertmanager
 # useful in H/A prometheus with different external labels but the same alerts
