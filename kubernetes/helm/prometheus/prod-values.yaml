@@ -91,12 +91,12 @@ configmapReload:
     #   #   configMap: prometheus-alerts
     #   #   readOnly: true
 
-    extraConfigmapMounts:
-      - name: custom-scrape-config
-        mountPath: /etc/prometheus/custom-scrape-configs
-        subPath: "custom-scrape-config.yaml"
-        configMap: custom-scrape-config
-        readOnly: true
+    # extraConfigmapMounts:
+    #   - name: custom-scrape-config
+    #     mountPath: /etc/prometheus/custom-scrape-configs
+    #     subPath: "custom-scrape-config.yaml"
+    #     configMap: custom-scrape-config
+    #     readOnly: true
 
     ## Security context to be added to configmap-reload container
     containerSecurityContext: {}
