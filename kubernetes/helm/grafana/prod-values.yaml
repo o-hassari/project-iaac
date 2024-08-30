@@ -53,9 +53,9 @@ dashboardsProvider:
 ##     fileName: myotherdashboard.json
 ##
   dashboardsConfigMaps: #[]
-    - configMapName: dashboards
-      fileName: 17616_rev2.json
-    - configMapName: dashboards
+    # - configMapName: dashboards
+    #   fileName: 17616_rev2.json
+    - configMapName: dashboard-kube
       fileName: 18283_rev1.json
 ## Import datasources from an externally-managed secret, or a secret definition set via Helm values.
 ##
