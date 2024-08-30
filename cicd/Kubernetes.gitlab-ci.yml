@@ -288,16 +288,23 @@ deploy_app_k8s:
     - echo "Applying Kustomize  🚀"
     - *use_context  
   script:
+    - envsubst < $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml > $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml
+    - mv $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml
     - export NAMESPACE=$(grep 'namespace:' $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml | awk '{print $2}')
-
-    - kubectl kustomize $WORKDIR/$APP_NAME/env/$ENV/ > $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml
-    - envsubst < $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml > $WORKDIR/$APP_NAME/app.yaml
-    # - mv $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml
-
     - *check_ns
+    - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
 
-    # - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
-    - kubectl apply -f $WORKDIR/$APP_NAME/app.yaml    
+    # - export NAMESPACE=$(grep 'namespace:' $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml | awk '{print $2}')
+
+    # - kubectl kustomize $WORKDIR/$APP_NAME/env/$ENV/ > $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml
+    # - envsubst < $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml > $WORKDIR/$APP_NAME/app.yaml
+    # # - mv $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml
+
+    # - *check_ns
+
+    # # - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
+    # - kubectl apply -f $WORKDIR/$APP_NAME/app.yaml       
+
 
   when: manual
   only: 
