@@ -146,15 +146,15 @@ deploy_grafana:
     - envsubst < $WORKDIR/admin-password-secret.yaml > $WORKDIR/manifest.yaml
     - kubectl apply -f $WORKDIR/manifest.yaml
     # Check if the ConfigMap exists
-    - kubectl get configmap $CONFIGMAP_DASHBOARDS_NAME -n $NAMESPACE > /dev/null 2>&1
-    # If ConfigMap doesn't exist, create it
     - |
-      if [ $? -ne 0 ]; then
-        echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME does not exist. Creating it..."
-        kubectl create configmap $CONFIGMAP_DASHBOARDS_NAME -n $NAMESPACE --from-file=$WORKDIR/dashboards/17616_rev2.json --from-file=$$WORKDIR/dashboards/18283_rev1.json
+      if kubectl get configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE" > /dev/null 2>&1; then
+        echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME exists in namespace $NAMESPACE."
       else
-        echo "ConfigMap $CONFIGMAP_NAME already exists. Skipping creation."
-      fi    
+        echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME does not exist in namespace $NAMESPACE. Creating it..."
+        # Command to create the ConfigMap
+        kubectl create configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE" --from-file=path/to/file1 --from-file=path/to/file2
+      fi
+      
     - helm repo add bitnami https://charts.bitnami.com/bitnami
     - helm repo update
 
