@@ -1213,8 +1213,15 @@ serverFiles:
 
       - job_name: 'comman-api'
         metrics_path: /prometheus/metrics
-        static_configs:
-          - targets: ['comman-api-service.prod-comman.svc.cluster.local:8000']
+        # static_configs:
+        #   - targets: ['comman-api-service.prod-comman.svc.cluster.local:8000']
+        relabel_configs:
+        - source_labels: [__meta_kubernetes_service_name]
+          target_label: kubernetes_service
+        - source_labels: [__meta_kubernetes_namespace]
+          target_label: kubernetes_namespace
+        - source_labels: [__meta_kubernetes_pod_name]
+          target_label: kubernetes_pod_name
 # adds additional scrape configs to prometheus.yml
 # must be a string so you have to add a | after extraScrapeConfigs:
 # example adds prometheus-blackbox-exporter scrape config
