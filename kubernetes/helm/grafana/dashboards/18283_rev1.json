@@ -1,24 +1,4 @@
 {
-  "__inputs": [
-    {
-      "name": "DS_SERVICEMONITOR",
-      "label": "cadvisor",
-      "description": "",
-      "type": "datasource",
-      "pluginId": "prometheus",
-      "pluginName": "Prometheus",
-      "value": "prometheus-cluster"
-    },
-    {
-      "name": "DS_PROMETHEUS",
-      "label": "Prometheus",
-      "description": "",
-      "type": "datasource",
-      "pluginId": "prometheus",
-      "pluginName": "Prometheus",
-      "value": "prometheus-cluster"
-    }
-  ],
   "__elements": {},
   "__requires": [
     {
@@ -91,7 +71,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -144,7 +124,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "exemplar": true,
@@ -157,7 +137,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_requests{unit=\"core\"}) / sum(machine_cpu_cores)",
@@ -169,7 +149,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_limits{unit=\"core\"}) / sum(machine_cpu_cores)",
@@ -185,7 +165,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -240,7 +220,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "exemplar": true,
@@ -253,7 +233,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_requests{unit=\"byte\"}) / sum(machine_memory_bytes)",
@@ -265,7 +245,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_limits{unit=\"byte\"}) / sum(machine_memory_bytes)",
@@ -281,7 +261,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -326,7 +306,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "exemplar": true,
           "expr": "count(up{job=\"node-exporter\"})",
@@ -341,7 +321,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -397,7 +377,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "count by(namespace) (rate(kube_pod_container_status_running{namespace=~\"$namespace\"}[$__rate_interval]))",
@@ -412,7 +392,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -457,7 +437,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "expr": "count(kube_namespace_created)",
           "interval": "",
@@ -471,7 +451,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -517,7 +497,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "exemplar": true,
@@ -530,7 +510,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_requests{unit=\"core\"})",
@@ -542,7 +522,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_limits{unit=\"core\"})",
@@ -554,7 +534,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(machine_cpu_cores)",
@@ -570,7 +550,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -616,7 +596,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "exemplar": true,
@@ -629,7 +609,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_requests{unit=\"byte\"})",
@@ -641,7 +621,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_limits{unit=\"byte\"})",
@@ -653,7 +633,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(machine_memory_bytes)",
@@ -669,7 +649,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -714,7 +694,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "expr": "sum(kube_pod_status_phase{phase='Running'})",
           "interval": "",
@@ -728,7 +708,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -781,7 +761,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "avg(1-rate(node_cpu_seconds_total{mode=\"idle\", job=\"node-exporter\"}[$__rate_interval]))",
@@ -796,7 +776,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -853,7 +833,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(node_memory_MemTotal_bytes{job=\"node-exporter\"} - node_memory_MemAvailable_bytes{job=\"node-exporter\"}) / sum(node_memory_MemTotal_bytes{job=\"node-exporter\"})",
@@ -868,7 +848,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -949,7 +929,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "sum by(id) (rate(container_network_receive_bytes_total{instance=~\".+\", id=\"/\", interface=~\".+\"}[$__rate_interval]))",
@@ -960,7 +940,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "sum by(id) (rate(container_network_transmit_bytes_total{instance=~\".+\", id=\"/\", interface=~\".+\"}[$__rate_interval]))",
@@ -976,7 +956,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1058,7 +1038,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "sum by(device) (rate(node_disk_read_bytes_total{device=\"sda\", instance=~\".+\"}[$__rate_interval]))",
@@ -1070,7 +1050,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum by(device) (rate(node_disk_written_bytes_total{device=\"sda\", instance=~\".+\"}[$__rate_interval]))",
@@ -1098,7 +1078,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1181,7 +1161,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "sum by(namespace) (rate(container_cpu_usage_seconds_total{namespace=~\"$namespace\"}[$__rate_interval]))",
@@ -1196,7 +1176,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "description": "",
       "fieldConfig": {
@@ -1280,7 +1260,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "sum by(namespace) (rate(container_memory_working_set_bytes{namespace=~\"$namespace\"}[$__rate_interval]))",
@@ -1295,7 +1275,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1374,7 +1354,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "code",
           "expr": "sum(rate(coredns_forward_requests_total[$__rate_interval]))",
@@ -1389,7 +1369,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1468,7 +1448,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "exemplar": true,
           "expr": "sum(coredns_cache_entries) by (type)",
@@ -1483,7 +1463,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1562,7 +1542,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "sum by(interface) (rate(container_network_receive_bytes_total{id=\"/\", interface=~\"$netface\"}[$__rate_interval]))",
@@ -1578,7 +1558,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1657,7 +1637,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "avg by(pod) (rate(container_fs_writes_total{id=~\".+\", device=~\".+\", pod=~\"$pod\"}[$__rate_interval]))",
@@ -1673,7 +1653,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1753,7 +1733,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "max by(pod) (kube_pod_container_resource_limits{pod=~\".+\", resource=\"cpu\", unit=\"core\"})",
@@ -1768,7 +1748,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1850,7 +1830,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "max by(pod) (kube_pod_container_resource_limits{pod=~\".+\", resource=\"memory\", unit=\"byte\"})",
@@ -1865,7 +1845,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -1949,7 +1929,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "max by(pod) (kube_pod_container_resource_requests{pod=~\".+\", resource=\"cpu\", unit=\"core\"})",
@@ -1964,7 +1944,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_SERVICEMONITOR}"
+        "uid": "prometheus-cluster"
       },
       "fieldConfig": {
         "defaults": {
@@ -2074,7 +2054,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_SERVICEMONITOR}"
+            "uid": "prometheus-cluster"
           },
           "editorMode": "builder",
           "expr": "max by(pod) (kube_pod_container_resource_requests{pod=~\".+\", resource=\"memory\", unit=\"byte\"})",
@@ -2101,7 +2081,7 @@
         "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_SERVICEMONITOR}"
+          "uid": "prometheus-cluster"
         },
         "definition": "label_values(kube_pod_info, namespace)",
         "hide": 0,
@@ -2123,7 +2103,7 @@
         "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
+          "uid": "prometheus-cluster"
         },
         "definition": "label_values(kube_pod_info, pod)",
         "hide": 0,
@@ -2163,7 +2143,7 @@
         "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
+          "uid": "prometheus-cluster"
         },
         "definition": "container_network_transmit_bytes_total{kubernetes_io_os=\"linux\"}",
         "hide": 0,
