@@ -52,7 +52,13 @@ dashboardsProvider:
 ##     folderName: bar
 ##     fileName: myotherdashboard.json
 ##
-dashboardsConfigMaps: []
+dashboardsConfigMaps: #[]
+  - configMapName: dashboards
+    folderName: django
+    fileName: 17616_rev2.json
+  - configMapName: dashboards
+    folderName: Kubernetes
+    fileName: 18283_rev1.json
 ## Import datasources from an externally-managed secret, or a secret definition set via Helm values.
 ##
 datasources:
@@ -71,14 +77,14 @@ datasources:
   ##     isDefault: true
   ##
   # secretDefinition: {}
-  # secretDefinition:
-  #   apiVersion: 1
-  #   datasources:
-  #   - name: Prometheus K8S Prod 
-  #     type: prometheus
-  #     url: http://prometheus-server.prometheus.svc.cluster.local
-  #     access: proxy
-  #     isDefault: true
+  secretDefinition:
+    apiVersion: 1
+    datasources:
+    - name: prometheus 
+      type: prometheus
+      url: http://prometheus-server.prometheus.svc.cluster.local:9090
+      access: proxy
+      isDefault: true
 ## Create notifiers from a configMap
 ## The notifiersName must contain the files
 ## @param notifiers.configMapName Name of a ConfigMap containing Grafana notifiers configuration

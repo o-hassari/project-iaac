@@ -136,6 +136,7 @@ deploy_grafana:
     NAMESPACE: grafana
     VERSION: 11.3.18
     WORKDIR: kubernetes/helm/grafana
+    CONFIGMAP_DASHBOARDS_NAME: dashboards
   before_script:
     - echo "Applying Grafana Helm config 🚀"
     - *use_context
@@ -144,6 +145,16 @@ deploy_grafana:
     # - GRAFANA_ADM_PWD=$(echo -n "${GRAFANA_ADMIN_PWD}" | base64)
     - envsubst < $WORKDIR/admin-password-secret.yaml > $WORKDIR/manifest.yaml
     - kubectl apply -f $WORKDIR/manifest.yaml
+    # Check if the ConfigMap exists
+    - kubectl get configmap $CONFIGMAP_DASHBOARDS_NAME -n $NAMESPACE > /dev/null 2>&1
+    # If ConfigMap doesn't exist, create it
+    - |
+      if [ $? -ne 0 ]; then
+        echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME does not exist. Creating it..."
+        kubectl create configmap $CONFIGMAP_DASHBOARDS_NAME -n $NAMESPACE --from-file=$WORKDIR/dashboards/17616_rev2.json --from-file=$$WORKDIR/dashboards/18283_rev1.json
+      else
+        echo "ConfigMap $CONFIGMAP_NAME already exists. Skipping creation."
+      fi    
     - helm repo add bitnami https://charts.bitnami.com/bitnami
     - helm repo update
 
