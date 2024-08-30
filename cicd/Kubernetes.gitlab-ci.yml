@@ -149,12 +149,13 @@ deploy_grafana:
     - |
       if kubectl get configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE" > /dev/null 2>&1; then
         echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME exists in namespace $NAMESPACE."
+        kubectl delete configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE"
       else
         echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME does not exist in namespace $NAMESPACE. Creating it..."
         # Command to create the ConfigMap
-        kubectl create configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE" --from-file=path/to/file1 --from-file=path/to/file2
+        kubectl create configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE" --from-file=$WORKDIR/dashboards/17616_rev2.json --from-file=$WORKDIR/dashboards/18283_rev1.json
       fi
-      
+
     - helm repo add bitnami https://charts.bitnami.com/bitnami
     - helm repo update
 
