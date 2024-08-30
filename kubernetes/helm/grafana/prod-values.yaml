@@ -78,7 +78,7 @@ datasources:
   secretDefinition:
     apiVersion: 1
     datasources:
-    - name: prometheus 
+    - name: prometheus-cluster 
       type: prometheus
       url: http://prometheus-server.prometheus.svc.cluster.local
       access: proxy
