@@ -3,8 +3,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 
 resources:
   - ../../base
-  - redis.yaml
-  - worker.yaml
+  # - redis.yaml
+  # - worker.yaml
 
 namespace: prod-comman
 
@@ -83,9 +83,6 @@ secretGenerator:
 - name: comman-ws-sc-postgres
   literals:
   - DB_PASSWORD=${DB_POSTGRES_COMMAN_PWD}
-
-#   files:
-#   - longsecret.txt
 
 generatorOptions:
   disableNameSuffixHash: true
