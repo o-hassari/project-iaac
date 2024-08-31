@@ -6,13 +6,13 @@ configmapReload:
     ## configmap-reload resource requests and limits
     ## Ref: http://kubernetes.io/docs/user-guide/compute-resources/
     ##
-    resources:
-      requests:
-        memory: "2Gi"
-        cpu: "1"
-      limits:
-        memory: "2Gi"
-        cpu: "1"
+    # resources:
+    #   requests:
+    #     memory: "2Gi"
+    #     cpu: "1"
+    #   limits:
+    #     memory: "2Gi"
+    #     cpu: "1"
 
 server:
   name: server
