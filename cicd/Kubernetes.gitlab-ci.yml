@@ -293,31 +293,4 @@ deploy_comman_ws:
   only: 
    - main
 
-
-# deploy_comman_workers:
-#   stage: deploy
-#   image:
-#     name:  alpine/k8s:${K8S_VERSION}
-#     entrypoint: ['']
-#   variables:
-#     WORKDIR: kubernetes/kustomize/apps
-#     APP_NAME: ComMan-worker
-#     ENV: PROD
-     
-#   before_script:
-#     - echo "Applying Kustomize $APP_NAME 🚀"
-#     - *use_context  
-#   script:
-#     - envsubst < $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml > $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml
-#     - mv $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml
-#     - export NAMESPACE=$(grep 'namespace:' $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml | awk '{print $2}')
-#     - *check_ns
-#     - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/   
-
-#   # when: manual
-#   # needs:
-#   #   - deploy_comman_ws
-#   only: 
-#    - main
-
 # reload trigger when recreated infra or deploy first time creation jobs

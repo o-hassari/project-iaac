@@ -1,10 +1,3 @@
-# output "kubeconfig" {
-#   depends_on = [ scaleway_k8s_pool.${var.region-az-1} ]
-#   description = "kubeconfig all"
-#   value       = scaleway_k8s_cluster.kapsule_multi_az.kubeconfig
-#   sensitive   = true
-# }
-
 output "cluster_id" {
   description = "cluster id"
   value       = scaleway_k8s_cluster.kapsule_multi_az.id
