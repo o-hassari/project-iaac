@@ -16,7 +16,7 @@ setup_gitlab_agent_with_ansible:
     - pip install openshift  # Install OpenShift/Kubernetes Python SDK if needed
   script:
     - ansible-playbook -i localhost, kubernetes/ansible/gitlab_agent/setup_gitlab_agent.yml -e "gitlab_agent_k8s_token=$GITLAB_AGENT_K8S_TOKEN"
-  when: manual
+  # when: manual
   needs:
     - terraform_k8s
   only: 

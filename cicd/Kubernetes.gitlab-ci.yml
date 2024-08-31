@@ -287,6 +287,9 @@ deploy_comman_ws:
     - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
 
   when: manual
+  needs: 
+    - install_registry_pull_secret
+    - setup_gitlab_agent_with_ansible
   only: 
    - main
 
