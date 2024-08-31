@@ -612,7 +612,7 @@ serverFiles:
 #   #       target_label: instance
 #   #     - target_label: __address__
 #   #       replacement: prometheus-blackbox-exporter:9115
-extraScrapeConfigs:
+extraScrapeConfigs: |
   - job_name: 'comman-api'
     metrics_path: /prometheus/metrics
     # static_configs:
