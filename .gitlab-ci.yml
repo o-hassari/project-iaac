@@ -9,6 +9,6 @@ stages:
 
 include:
   - local: 'cicd/Terraform.gitlab-ci.yml'
-  - local: 'cicd/GitlabRunner.gitlab-ci.yml'
+  - local: 'cicd/Gitlab.gitlab-ci.yml'
   - local: 'cicd/Kubernetes.gitlab-ci.yml'
 
