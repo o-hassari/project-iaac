@@ -107,6 +107,31 @@ deploy_prometheus:
   only: 
    - main
 
+deploy_redis:
+  stage: deploy
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    NAMESPACE: redis
+    WORKDIR: kubernetes/helm/redis
+  before_script:
+    - echo "Applying Redis Helm config 🚀"
+    - *use_context  
+  script:
+    - helm repo add bitnami https://charts.bitnami.com/bitnami
+    - helm repo update
+
+    - |
+      helm upgrade --install redis bitnami/redis --version 20.0.3 \
+        --namespace $NAMESPACE --create-namespace \
+        --debug
+    
+
+  when: manual
+  only: 
+   - main
+
 deploy_grafana:
   stage: deploy
   image:
@@ -229,6 +254,25 @@ uninstall_prometheus:
     - *use_context  
   script:
     - helm uninstall prometheus --namespace prometheus --debug
+    
+
+  when: manual
+  only: 
+   - main
+
+uninstall_redis:
+  stage: deploy
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    NAMESPACE: redis
+    WORKDIR: kubernetes/helm/redis
+  before_script:
+    - echo "Uninstalling Redis ... 🚀"
+    - *use_context  
+  script:
+    - helm uninstall redis --namespace $NAMESPACE --debug
     
 
   when: manual

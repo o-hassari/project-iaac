@@ -299,7 +299,7 @@ terraform_redis:
   # needs:
   #   - terraform_vpc
   #   - terraform_k8s
-  # when: manual
+  when: manual
   only:
    - main
 

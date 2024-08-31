@@ -1,1 +1,1 @@
-https://artifacthub.io/packages/helm/dandydev-charts/redis-ha
+https://artifacthub.io/packages/helm/bitnami/redis
