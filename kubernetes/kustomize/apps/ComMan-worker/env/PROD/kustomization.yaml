@@ -68,10 +68,11 @@ configMapGenerator:
     - REDIS_HOST=${REDIS_IP}
     - REDIS_PORT=${REDIS_PORT}
 
+secretGenerator:
 - name: comman-workers-sc
   literals:
   - EMAIL_PASSWORD=${SMTP_EMAIL_PASSWORD}
   - REDIS_PASSWORD=${REDIS_USER_PWD}
-
+  
 generatorOptions:
   disableNameSuffixHash: true
