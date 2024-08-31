@@ -65,18 +65,18 @@ server:
 serverFiles:
   ## Alerts configuration
   ## Ref: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
-  alerting_rules.yml: |
-      groups:
-      - name: pod-restart-rules
-        rules:
-        - alert: PodRestartCountHigh
-          expr: kube_pod_container_status_restarts_total{namespace="your-namespace"} > 3
-          for: 5m
-          labels:
-            severity: critical
-          annotations:
-            summary: "Pod has restarted more than 3 times"
-            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted more than 3 times."
+  alerting_rules.yml:
+    groups:
+    - name: pod-restart-rules
+      rules:
+      - alert: PodRestartCountHigh
+        expr: kube_pod_container_status_restarts_total{namespace="your-namespace"} > 3
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Pod has restarted more than 3 times"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted more than 3 times."
   # groups:
   #   - name: Instances
   #     rules:
