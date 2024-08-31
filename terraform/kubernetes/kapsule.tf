@@ -63,7 +63,7 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
 
   private_network_id = scaleway_vpc_private_network.pn_a.id
 
-  depends_on = [ scaleway_vpc_private_network.pn_a,  scaleway_vpc_public_gateway.pgw]
+  depends_on = [ scaleway_vpc_private_network.pn_a,  scaleway_vpc_public_gateway.pgw1, scaleway_vpc_public_gateway.pgw2]
 }
 
 resource "scaleway_k8s_pool" "pool-multi-az" {
@@ -86,6 +86,6 @@ resource "scaleway_k8s_pool" "pool-multi-az" {
   root_volume_size_in_gb = 20
   public_ip_disabled = true
   
-  depends_on = [ scaleway_k8s_cluster.kapsule_multi_az, scaleway_vpc_gateway_network.main ]
+  depends_on = [ scaleway_k8s_cluster.kapsule_multi_az, scaleway_vpc_gateway_network.main1, scaleway_vpc_gateway_network.main2 ]
 
 }
