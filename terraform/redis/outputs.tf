@@ -4,10 +4,10 @@ output "user_redis_pwd" {
   sensitive = true
 }
 
-# output "redis_private_ip" {
-#   value = scaleway_redis_cluster.main.private_network[0].endpoint_id
-#   #alue = scaleway_rdb_instance.main.endpoint_ip
-# }
+output "redis_private_ip" {
+  value = split("/", resource.your_resource.private_network[0].service_ips[0])[0]
+  #alue = scaleway_rdb_instance.main.endpoint_ip
+}
 
 # output "redis_port" {
 #   value = scaleway_redis_cluster.main.private_network[0].endpoint_id

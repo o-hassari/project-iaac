@@ -280,13 +280,13 @@ terraform_redis:
       --form "masked=false" \
       --form "environment_scope=*"
 
-    - |
-      curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/REDIS_PORT \
-      --form "value=$(terraform output -raw redis_port)" \
-      --form "variable_type=env_var" \
-      --form "protected=false" \
-      --form "masked=false" \
-      --form "environment_scope=*"
+    # - |
+    #   curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/REDIS_PORT \
+    #   --form "value=$(terraform output -raw redis_port)" \
+    #   --form "variable_type=env_var" \
+    #   --form "protected=false" \
+    #   --form "masked=false" \
+    #   --form "environment_scope=*"
 
     - |
       curl -s -XPUT -H "PRIVATE-TOKEN: $GITLAB_ACCESS_TOKEN" $CI_API_V4_URL/groups/$GROUP_ID/variables/REDIS_IP \
