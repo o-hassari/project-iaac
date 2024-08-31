@@ -20,7 +20,7 @@ resource "scaleway_redis_cluster" "main" {
   cluster_size = 1
   zone = var.region_az_1
   private_network {
-    id          = "${data.scaleway_vpc_private_network.pn_k8s}"
+    id          = "${data.scaleway_vpc_private_network.pn_k8s.id}"
     # service_ips = [
     #   "10.12.1.1/20",
     # ]
