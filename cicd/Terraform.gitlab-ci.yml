@@ -113,7 +113,7 @@ terraform_vpc:
     - terraform plan -input=false -out=plan2.tfplan
     - terraform apply -input=false -auto-approve plan2.tfplan
   
-  # when: manual
+  when: manual
   only:
    - main
 
