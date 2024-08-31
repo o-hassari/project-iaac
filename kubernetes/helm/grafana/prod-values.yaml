@@ -21,8 +21,8 @@ dashboardsProvider:
 ## @param dashboardsConfigMaps Array with the names of a series of ConfigMaps containing dashboards files
 ## They will be mounted by the default dashboard provider if it is enabled
 dashboardsConfigMaps: #[]
-  # - configMapName: dashboards
-  #   fileName: 17616_rev2.json
+  - configMapName: dashboards
+    fileName: 17616_rev2.json
   - configMapName: dashboard-kube
     fileName: 18283_rev1.json
 ## Import datasources from an externally-managed secret, or a secret definition set via Helm values.
