@@ -11,6 +11,18 @@ variables:
   GROUP_ID: 87397045
 
 
+.export_creds: &export_creds
+  - export TF_VAR_access_key=$SCW_ACCESS_KEY
+  - export TF_VAR_secret_key=$SCW_SECRET_KEY
+  - export TF_VAR_project_id=$SCW_PROJECT_ID
+  - export TF_VAR_organization_id=$SCW_ORGANIZATION_ID
+  - export TF_VAR_region=nl-ams
+  - export TF_VAR_region-az-1=nl-ams-1
+  - export TF_VAR_region-az-2=nl-ams-2
+
+  - export TF_INPUT=0
+
+
 # Custom job for Backend Container Registry
 terraform_registry:
   stage: plan
@@ -22,7 +34,10 @@ terraform_registry:
 
   variables:
     TF_STATE_NAME: "container_registry"
-  
+
+  before_script:
+    - *export_creds
+
   script:
     - cd terraform/container_registry
     - terraform init -input=false
@@ -50,6 +65,10 @@ terraform_registry_destroy:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_STATE_NAME: "container_registry"
+
+  before_script:
+    - *export_creds
+
   script:
     - cd terraform/container_registry
     - terraform init -input=false
@@ -76,6 +95,10 @@ terraform_vpc:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_STATE_NAME: "vpc"
+
+  before_script:
+    - *export_creds
+
   script:
     - cd terraform/vpc
     - terraform init -input=false
@@ -103,6 +126,10 @@ terraform_vpc_destroy:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_STATE_NAME: "vpc"
+
+  before_script:
+    - *export_creds
+
   script:
     - cd terraform/vpc
     - terraform init -input=false
@@ -131,6 +158,7 @@ terraform_db_postres:
     TF_STATE_NAME: "db-postgres"
   before_script:
     - apk update && apk add --no-cache curl
+    - *export_creds
   script: 
     - cd terraform/database
     - terraform init -input=false
@@ -192,6 +220,10 @@ terraform_db_postgres_destroy:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_STATE_NAME: "db-postgres"
+
+  before_script:
+    - *export_creds
+
   script:
     - cd terraform/database
     - terraform init -input=false
@@ -219,6 +251,7 @@ terraform_k8s:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   before_script:
     - apk update && apk add --no-cache curl
+    - *export_creds
   variables:
     TF_STATE_NAME: "kubernetes"
   script:
@@ -259,6 +292,9 @@ terraform_k8s_destroy:
       - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   variables:
     TF_STATE_NAME: "kubernetes"
+  before_script:
+    - *export_creds
+
   script:
     - cd terraform/kubernetes
     - terraform init -input=false

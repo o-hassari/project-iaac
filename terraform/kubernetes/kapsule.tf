@@ -48,10 +48,12 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
     update = "30m"
   }
 
-  # autoscaler_config {
-  #   ignore_daemonsets_utilization = true
-  #   balance_similar_node_groups   = true
-  # }
+  autoscaler_config {
+    ignore_daemonsets_utilization = true
+    # balance_similar_node_groups   = true
+    scale_down_delay_after_add = "15m" # How long after scale up that scale down evaluation resumes.
+    scale_down_unneeded_time = "5m" # How long a node should be unneeded before it is eligible for scale down.
+  }
 
   auto_upgrade {
     enable                        = true
