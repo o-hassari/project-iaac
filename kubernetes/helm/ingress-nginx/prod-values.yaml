@@ -1,16 +1,6 @@
-#  namespaceOverride: "ingress-nginx"
-# commonLabels:
-#   - ingressType: nginx
-
 controller:
-
-  # Do not use Deployment if using `externalTrafficPolicy: "Local"`
   kind: DaemonSet
   service:
-    # Your LB IP here if you want (optional)
-    #loadBalancerIP: "X.X.X.X"
-    # This means that each node will deliver traffic only to the node-local endpoints of the service,
-    # without masquerading the client source IP. (Traffic mistakenly sent to a node with no endpoints will be dropped.)
     externalTrafficPolicy: "Local"
     annotations:
       # Configure the Scaleway LB to use Proxy-Protocol
@@ -21,29 +11,14 @@ controller:
     use-forwarded-headers: "true"
     compute-full-forwarded-for: "true"
     use-proxy-protocol: "true"
-  # replicaCount: 2
-  # # nodeSelector:
-  # #   app: ingress-nginx
-  # service:
-  #   annotations:
-  #     service.beta.kubernetes.io/scw-loadbalancer-type: external
-  #     service.beta.kubernetes.io/scw-loadbalancer-algorithm: roundrobin
-  #     # Allow HTTP and HTTPS traffic
-  #     service.beta.kubernetes.io/scw-loadbalancer-protocol: "http"
-  #     service.beta.kubernetes.io/scw-loadbalancer-http-port: "80"
-  #     service.beta.kubernetes.io/scw-loadbalancer-https-port: "443"
-  #   externalTrafficPolicy: Local
   metrics:
     enabled: true
   admissionWebhooks:
     enabled: true
-    # patch:
-    #   enabled: true
   ingressClassResource:
     enabled: true
     default: true
-  # hostNetwork: true
-  # kind: DaemonSet #deploy one deamon on every node
+
 
 defaultBackend:
   enabled: true
