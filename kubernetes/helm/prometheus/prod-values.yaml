@@ -1,92 +1,18 @@
-## Monitors ConfigMap changes and POSTs to a URL
-## Ref: https://github.com/prometheus-operator/prometheus-operator/tree/main/cmd/prometheus-config-reloader
-##
 configmapReload:
   prometheus:
     ## If false, the configmap-reload container will not be deployed
     ##
     enabled: true
-
-    ## configmap-reload container name
-    ##
-    name: configmap-reload
-
-    ## configmap-reload container image
-    ##
-    image:
-      repository: quay.io/prometheus-operator/prometheus-config-reloader
-      tag: v0.76.0
-      # When digest is set to a non-empty value, images will be pulled by digest (regardless of tag value).
-      digest: ""
-      pullPolicy: IfNotPresent
-
-    ## config-reloader's container port and port name for probes and metrics
-    containerPort: 8080
-    containerPortName: metrics
-
-    ## Additional configmap-reload container arguments
-    ## Set to null for argumentless flags
-    ##
-    extraArgs: {}
-
-    ## Additional configmap-reload volume directories
-    ##
-    extraVolumeDirs: []
-
-    ## Additional configmap-reload volume mounts
-    ##
-    extraVolumeMounts: []
-
-    ## Additional configmap-reload mounts
-    ##
-    # extraConfigmapMounts: []
-    #   # - name: prometheus-alerts
-    #   #   mountPath: /etc/alerts.d
-    #   #   subPath: ""
-    #   #   configMap: prometheus-alerts
-    #   #   readOnly: true
-
-    # extraConfigmapMounts:
-    #   - name: custom-scrape-config
-    #     mountPath: /etc/prometheus/custom-scrape-configs
-    #     subPath: "custom-scrape-config.yaml"
-    #     configMap: custom-scrape-config
-    #     readOnly: true
-
-    ## Security context to be added to configmap-reload container
-    containerSecurityContext: {}
-
-    ## Settings for Prometheus reloader's readiness, liveness and startup probes
-    ## Ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
-    ##
-
-    livenessProbe:
-      httpGet:
-        path: /healthz
-        port: metrics
-        scheme: HTTP
-      periodSeconds: 10
-      initialDelaySeconds: 2
-
-    readinessProbe:
-      httpGet:
-        path: /healthz
-        port: metrics
-        scheme: HTTP
-      periodSeconds: 10
-
-    startupProbe:
-      enabled: false
-      httpGet:
-        path: /healthz
-        port: metrics
-        scheme: HTTP
-      periodSeconds: 10
-
     ## configmap-reload resource requests and limits
     ## Ref: http://kubernetes.io/docs/user-guide/compute-resources/
     ##
-    resources: {}
+    resources:
+      requests:
+        memory: "4Gi"
+        cpu: "2"
+      limits:
+        memory: "4Gi"
+        cpu: "2"
 
 server:
   name: server
