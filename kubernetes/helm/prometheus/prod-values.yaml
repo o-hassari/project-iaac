@@ -154,6 +154,19 @@ serverFiles:
   ## DEPRECATED DEFAULT VALUE, unless explicitly naming your files, please use alerting_rules.yml
   alerts: {}
 
+  custom_alerts.yml: |
+      groups:
+      - name: pod-restart-rules
+        rules:
+        - alert: PodRestartCountHigh
+          expr: kube_pod_container_status_restarts_total{namespace="your-namespace"} > 3
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Pod has restarted more than 3 times"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted more than 3 times."
+
   ## Records configuration
   ## Ref: https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
   recording_rules.yml: {}
