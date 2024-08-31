@@ -77,9 +77,9 @@ resource "scaleway_k8s_pool" "pool-multi-az" {
   tags                   = ["prod","k8s","multi-az"]
   cluster_id             = scaleway_k8s_cluster.kapsule_multi_az.id
   node_type              = "DEV1-M"
-  size                   = 1
-  min_size               = 1
-  max_size               = 3
+  size                   = 2
+  min_size               = 2
+  max_size               = 4
   autoscaling            = true
   autohealing            = true
   container_runtime      = "containerd"
