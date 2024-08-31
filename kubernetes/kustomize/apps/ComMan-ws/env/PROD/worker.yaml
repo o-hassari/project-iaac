@@ -22,8 +22,12 @@ spec:
               name: comman-ws-cm-env
           - configMapRef:
               name: comman-ws-cm-postgres
+          - configMapRef:
+              name: comman-workers-cm
           - secretRef:
               name: comman-ws-sc-postgres
+          - secretRef:
+              name: comman-workers-sc
           command:
             - /bin/sh
             - -c
