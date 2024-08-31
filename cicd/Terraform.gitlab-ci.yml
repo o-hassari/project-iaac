@@ -207,7 +207,8 @@ terraform_db_postres:
 
   needs:
     - terraform_vpc
-  when: manual
+    - terraform_k8s
+  # when: manual
   only:
    - main
 
@@ -279,7 +280,7 @@ terraform_k8s:
   
   needs:
     - terraform_vpc
-  when: manual
+  # when: manual
   only:
    - main
 
