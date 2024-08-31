@@ -5,10 +5,9 @@ output "user_redis_pwd" {
 }
 
 output "redis_private_ip" {
-  value = split("/", scaleway_redis_cluster.main.private_network[0].service_ips[0])[0]
-  #alue = scaleway_rdb_instance.main.endpoint_ip
+  value = flatten([
+    for pn in scaleway_redis_cluster.main.private_network : [
+      for ip in pn.service_ips : split("/", ip)[0]
+    ]
+  ])[0]
 }
-
-# output "redis_port" {
-#   value = scaleway_redis_cluster.main.private_network[0].endpoint_id
-# }
