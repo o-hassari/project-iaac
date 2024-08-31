@@ -3,7 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 
 resources:
   - ../../base
-  # - redis.yaml
+  - redis.yaml
   - worker.yaml
 
 namespace: prod-comman
@@ -49,10 +49,7 @@ patches:
             name: comman-ws-cm-postgres
         - secretRef:
             name: comman-ws-sc-postgres
-        - configMapRef:
-            name: comman-workers-cm
-        - secretRef:
-            name: comman-workers-sc
+
     - op: add 
       path: /spec/template/spec/containers/0/command
       value:
@@ -87,9 +84,7 @@ configMapGenerator:
     - EMAIL_HOST=${SMTP_EMAIL_HOST}
     - EMAIL_PORT=${SMTP_EMAIL_PORT}
     - EMAIL_USER=${SMTP_EMAIL_USER}
-    - REDIS_HOST=${REDIS_IP}
-    - REDIS_USER=comman
-    # - REDIS_PORT=${REDIS_PORT}
+
 
 secretGenerator:
 - name: comman-ws-sc-postgres
@@ -99,7 +94,6 @@ secretGenerator:
 - name: comman-workers-sc
   literals:
   - EMAIL_PASSWORD=${SMTP_EMAIL_PASSWORD}
-  - REDIS_PASSWORD=${REDIS_USER_PWD}
 
 
 generatorOptions:

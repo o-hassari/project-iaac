@@ -107,30 +107,6 @@ deploy_prometheus:
   only: 
    - main
 
-deploy_redis:
-  stage: deploy
-  image:
-    name:  alpine/k8s:${K8S_VERSION}
-    entrypoint: ['']
-  variables:
-    NAMESPACE: redis
-    WORKDIR: kubernetes/helm/redis
-  before_script:
-    - echo "Applying Redis Helm config 🚀"
-    - *use_context  
-  script:
-    - helm repo add bitnami https://charts.bitnami.com/bitnami
-    - helm repo update
-
-    - |
-      helm upgrade --install redis bitnami/redis --version 20.0.3 --set architecture=standalone \
-        --namespace $NAMESPACE --create-namespace \
-        --debug
-    
-
-  when: manual
-  only: 
-   - main
 
 deploy_grafana:
   stage: deploy
@@ -260,26 +236,6 @@ uninstall_prometheus:
   only: 
    - main
 
-uninstall_redis:
-  stage: uninstall
-  image:
-    name:  alpine/k8s:${K8S_VERSION}
-    entrypoint: ['']
-  variables:
-    NAMESPACE: redis
-    WORKDIR: kubernetes/helm/redis
-  before_script:
-    - echo "Uninstalling Redis ... 🚀"
-    - *use_context  
-  script:
-    - helm uninstall redis --namespace $NAMESPACE --debug
-    
-
-  when: manual
-  only: 
-   - main
-
-
 uninstall_grafana:
   stage: uninstall
   image:
@@ -318,18 +274,6 @@ deploy_comman_ws:
     - export NAMESPACE=$(grep 'namespace:' $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml | awk '{print $2}')
     - *check_ns
     - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
-
-    # - export NAMESPACE=$(grep 'namespace:' $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml | awk '{print $2}')
-
-    # - kubectl kustomize $WORKDIR/$APP_NAME/env/$ENV/ > $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml
-    # - envsubst < $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml > $WORKDIR/$APP_NAME/app.yaml
-    # # - mv $WORKDIR/$APP_NAME/env/$ENV/kustomization.template.yaml $WORKDIR/$APP_NAME/env/$ENV/kustomization.yaml
-
-    # - *check_ns
-
-    # # - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
-    # - kubectl apply -f $WORKDIR/$APP_NAME/app.yaml       
-
 
   when: manual
   only: 
