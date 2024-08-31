@@ -24,7 +24,7 @@ resource "scaleway_vpc_public_gateway" "pgw1" {
     tags = ["prod","k8s","tf","pgw"]
     enable_smtp = true
 
-    zone = var.region-az-1
+    zone = var.region_az_1
 }
 
 resource "scaleway_vpc_public_gateway" "pgw2" {
@@ -33,7 +33,7 @@ resource "scaleway_vpc_public_gateway" "pgw2" {
     tags = ["prod","k8s","tf","pgw"]
     enable_smtp = true
 
-    zone = var.region-az-2
+    zone = var.region_az_2
 }
 
 
@@ -42,7 +42,7 @@ resource scaleway_vpc_gateway_network main1 {
   private_network_id = scaleway_vpc_private_network.pn_a.id
   enable_masquerade = true
 
-  zone = var.region-az-1
+  zone = var.region_az_1
   
   ipam_config {
     push_default_route = true
@@ -57,7 +57,7 @@ resource scaleway_vpc_gateway_network main2 {
   private_network_id = scaleway_vpc_private_network.pn_a.id
   enable_masquerade = true
 
-  zone = var.region-az-2
+  zone = var.region_az_2
   
   ipam_config {
     push_default_route = true

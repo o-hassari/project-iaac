@@ -17,8 +17,8 @@ variables:
   - export TF_VAR_project_id=$SCW_PROJECT_ID
   - export TF_VAR_organization_id=$SCW_ORGANIZATION_ID
   - export TF_VAR_region=nl-ams
-  - export TF_VAR_region-az-1=nl-ams-1
-  - export TF_VAR_region-az-2=nl-ams-2
+  - export TF_VAR_region_az_1=nl-ams-1
+  - export TF_VAR_region_az_2=nl-ams-2
 
   - export TF_INPUT=0
 

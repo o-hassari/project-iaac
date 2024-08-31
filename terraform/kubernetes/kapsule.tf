@@ -68,8 +68,8 @@ resource "scaleway_k8s_cluster" "kapsule_multi_az" {
 
 resource "scaleway_k8s_pool" "pool-multi-az" {
   for_each = {
-    "${var.region-az-1}" = 1,
-    "${var.region-az-2}" = 2
+    "${var.region_az_1}" = 1,
+    "${var.region_az_2}" = 2
   }
 
   name                   = "pool-${each.key}"

@@ -20,10 +20,10 @@ variable "region" {
   type = string
 }
 
-variable "region-az-1" {
+variable "region_az_1" {
   type = string
 }
 
-variable "region-az-2" {
+variable "region_az_2" {
   type = string
 }
