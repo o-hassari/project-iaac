@@ -19,11 +19,3 @@ variable "project_id" {
 variable "region" {
   type = string
 }
-
-variable "region-az-1" {
-  type = string
-}
-
-variable "region-az-2" {
-  type = string
-}
