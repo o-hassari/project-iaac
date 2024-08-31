@@ -36,6 +36,13 @@ datasources:
       url: http://prometheus-server.prometheus.svc.cluster.local
       access: proxy
       isDefault: true
+    - name: Alertmanager
+      type: alertmanager
+      access: proxy
+      url: http://prometheus-alertmanager-headless.prometheus.svc.cluster.local:9093
+      isDefault: true
+      jsonData:
+        timeInterval: "5s"   
 
 ## @section Grafana Deployment parameters
 grafana:
