@@ -261,7 +261,7 @@ uninstall_prometheus:
    - main
 
 uninstall_redis:
-  stage: deploy
+  stage: uninstall
   image:
     name:  alpine/k8s:${K8S_VERSION}
     entrypoint: ['']
@@ -272,7 +272,7 @@ uninstall_redis:
     - echo "Uninstalling Redis ... 🚀"
     - *use_context  
   script:
-    - helm uninstall redis --namespace $NAMESPACE --debug
+    - helm uninstall redis --namespace $NAMESPACE --set architecture=standalone --debug
     
 
   when: manual
