@@ -121,7 +121,7 @@ deploy_grafana:
     NAMESPACE: grafana
     VERSION: 11.3.18
     WORKDIR: kubernetes/helm/grafana
-    CONFIGMAP_DASHBOARDS_NAME: dashboards
+    CONFIGMAP_DASHBOARDS_NAME: dashboard-kube
   before_script:
     - echo "Applying Grafana Helm config 🚀"
     - *use_context
