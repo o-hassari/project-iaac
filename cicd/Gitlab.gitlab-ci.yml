@@ -17,7 +17,10 @@ setup_gitlab_agent_with_ansible:
   script:
     - ansible-playbook -i localhost, kubernetes/ansible/gitlab_agent/setup_gitlab_agent.yml -e "gitlab_agent_k8s_token=$GITLAB_AGENT_K8S_TOKEN"
   when: manual
-
+  needs:
+    - terraform_k8s
+  only: 
+    - main
 
 uninstall_gitlab_agent_with_ansible:
   stage: uninstall

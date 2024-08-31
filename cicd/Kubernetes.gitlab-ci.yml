@@ -75,8 +75,10 @@ deploy_controller:
       --form "masked=false" \
       --form "environment_scope=*" 
     
-
-  when: manual
+  # when: manual
+  needs: 
+    - terraform_k8s
+    - setup_gitlab_agent_with_ansible
   only: 
    - main
 
@@ -103,7 +105,9 @@ deploy_prometheus:
         --debug
     
 
-  when: manual
+  # when: manual
+  needs: 
+  - terraform_k8s
   only: 
    - main
 
@@ -150,7 +154,9 @@ deploy_grafana:
         --debug
     
 
-  when: manual
+  # when: manual
+  needs: 
+    - terraform_k8s
   only: 
    - main
 
@@ -170,7 +176,10 @@ install_registry_pull_secret:
   script:
     - kubectl create secret docker-registry sw-pull-secret --docker-username=$SCW_CONTAINER_REGISTRY_USR --docker-password=$SCW_CONTAINER_REGISTRY_PWD   
 
-  when: manual
+  needs:
+    - terraform_k8s
+
+  # when: manual
   only: 
    - main
 
@@ -196,7 +205,9 @@ init_comman_db:
     - kubectl apply -k $WORKDIR/$APP_NAME/env/$ENV/
   needs: 
     - install_registry_pull_secret
-  when: manual
+    - setup_gitlab_agent_with_ansible
+
+  # when: manual
   only: 
    - main
 
