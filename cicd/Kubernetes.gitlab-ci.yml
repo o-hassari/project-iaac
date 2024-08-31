@@ -290,3 +290,6 @@ deploy_app_k8s:
   when: manual
   only: 
    - main
+
+
+# reload trigger when recreated infra or deploy first time creation jobs
