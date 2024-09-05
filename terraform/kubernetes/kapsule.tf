@@ -14,8 +14,20 @@ resource "scaleway_instance_security_group" "kapsule" {
   }
 
 
+  outbound_rule {
+    action   = "accept"
+    protocol = "UDP"
+    port     = "500"
+  }
+
   # SMTP rule on port 25
   inbound_rule {
+    action   = "accept"
+    protocol = "TCP"
+    port     = "25"
+  }
+  
+  outbound_rule {
     action   = "accept"
     protocol = "TCP"
     port     = "25"
@@ -23,6 +35,13 @@ resource "scaleway_instance_security_group" "kapsule" {
 
   # Submission rule on port 587
   inbound_rule {
+    action   = "accept"
+    protocol = "TCP"
+    port     = "587"
+  }
+
+  
+  outbound_rule {
     action   = "accept"
     protocol = "TCP"
     port     = "587"
