@@ -161,6 +161,35 @@ deploy_grafana:
    - main
 
 
+deploy_loki:
+  stage: deploy
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    NAMESPACE: loki
+    WORKDIR: kubernetes/helm/loki
+  before_script:
+    - echo "Applying Loki Helm config 🚀"
+    - *use_context  
+  script:
+    - helm repo add bitnami https://charts.bitnami.com/bitnami
+    - helm repo update
+
+    - |
+      helm upgrade --install grafana-loki bitnami/grafana-loki --version 4.6.13 \
+        -f $WORKDIR/prod-values.yaml \
+        --namespace $NAMESPACE --create-namespace \
+        --debug
+    
+
+  # when: manual
+  needs: 
+  - terraform_k8s
+  only: 
+   - main
+
+
 install_registry_pull_secret:
   stage: install
   image:
@@ -260,6 +289,25 @@ uninstall_grafana:
     - *use_context  
   script:
     - helm uninstall grafana --namespace grafana --debug
+    
+
+  when: manual
+  only: 
+   - main
+
+uninstall_loki:
+  stage: uninstall
+  image:
+    name:  alpine/k8s:${K8S_VERSION}
+    entrypoint: ['']
+  variables:
+    NAMESPACE: loki
+    WORKDIR: kubernetes/helm/loki
+  before_script:
+    - echo "Uninstalling Loki ... 🚀"
+    - *use_context  
+  script:
+    - helm uninstall grafana-loki --namespace $NAMESPACE --debug
     
 
   when: manual
