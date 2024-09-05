@@ -137,10 +137,22 @@ deploy_grafana:
       else
         echo "ConfigMap $CONFIGMAP_DASHBOARDS_NAME does not exist in namespace $NAMESPACE. Creating it..."
         # Command to create the ConfigMap
-        
+        # kubectl create configmap $CONFIGMAP_DASHBOARDS_NAME --from-file=kubernetes/helm/grafana/dashboards/18042.json --namespace $NAMESPACE        
+      fi
+
+    - |
+      if kubectl get configmap "dashboard-loki" -n "$NAMESPACE" > /dev/null 2>&1; then
+        echo "ConfigMap dashboard-loki exists in namespace $NAMESPACE."
+        kubectl delete configmap "dashboard-loki" -n "$NAMESPACE"
+      else
+        echo "ConfigMap dashboard-loki does not exist in namespace $NAMESPACE. Creating it..."
+        # Command to create the ConfigMap
+        # kubectl create configmap dashboard-loki --from-file=kubernetes/helm/grafana/dashboards/18042.json --namespace $NAMESPACE
+
       fi
 
     - kubectl create configmap "$CONFIGMAP_DASHBOARDS_NAME" -n "$NAMESPACE" --from-file=$WORKDIR/dashboards/18283_rev1.json
+    - kubectl create configmap dashboard-loki -n "$NAMESPACE" --from-file=$WORKDIR/dashboards/18042.json
 
     - helm repo add bitnami https://charts.bitnami.com/bitnami
     - helm repo update
